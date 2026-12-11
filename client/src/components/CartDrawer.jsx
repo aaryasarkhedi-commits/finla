@@ -123,7 +123,7 @@ export default function CartDrawer({ allProducts = [] }) {
         </div>
 
         {/* Scrollable Cart Body */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: 16, display: 'flex', flexDirection: 'column', gap: 14 }}>
           {/* Tiered Free-Gift Progress Bar */}
           <div
             style={{
@@ -341,14 +341,15 @@ export default function CartDrawer({ allProducts = [] }) {
                 </button>
               </div>
             ) : (
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <input
                   type="text"
                   placeholder="Enter code (e.g. WELLCOME5)"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
                   style={{
-                    flex: 1,
+                    flex: '1 1 150px',
+                    minWidth: 0,
                     padding: '8px 10px',
                     borderRadius: 8,
                     border: '1px solid var(--border-strong)',

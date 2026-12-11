@@ -769,7 +769,8 @@ img {
 
 /* Sections */
 .section-pad {
-  padding: clamp(32px, 5vw, 64px) 0;
+  padding-top: clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(32px, 5vw, 64px);
 }
 
 .section-heading {
