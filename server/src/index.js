@@ -33,9 +33,9 @@ export function createApp(dbPath) {
   app.use('/api/content', createContentRouter(db));
   app.use('/api/admin', createAdminRouter(db));
 
-  // Serve built React frontend if present
+  // Serve built React frontend if present (local/VPS mode; Vercel CDN serves client/dist)
   const clientDistDir = path.join(__dirname, '..', '..', 'client', 'dist');
-  if (fs.existsSync(clientDistDir)) {
+  if (!process.env.VERCEL && fs.existsSync(clientDistDir)) {
     app.use(express.static(clientDistDir));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api/')) return next();

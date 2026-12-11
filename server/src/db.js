@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const defaultDbPath = path.join(__dirname, '..', 'data', 'store.db');
+const defaultDbPath = process.env.VERCEL
+  ? '/tmp/wellwith-store.db'
+  : path.join(__dirname, '..', 'data', 'store.db');
 
 let dbInstance = null;
 
