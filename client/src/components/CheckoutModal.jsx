@@ -134,7 +134,7 @@ export default function CheckoutModal() {
               onChange={(e) => setForm((f) => ({ ...f, customerName: e.target.value }))}
               style={inputStyle}
             />
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div className="form-grid-2">
               <input
                 required
                 type="email"
@@ -158,7 +158,7 @@ export default function CheckoutModal() {
               onChange={(e) => setForm((f) => ({ ...f, shippingAddress: e.target.value }))}
               style={inputStyle}
             />
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+            <div className="form-grid-3">
               <input
                 required
                 placeholder="City *"
@@ -184,7 +184,7 @@ export default function CheckoutModal() {
 
             <div>
               <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Payment Method</div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+              <div className="form-grid-3">
                 {[
                   { id: 'UPI', label: 'UPI (GPay / PhonePe)' },
                   { id: 'CARD', label: 'Credit / Debit Card' },

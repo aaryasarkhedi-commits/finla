@@ -518,6 +518,7 @@ export default function ProductHero({
                             borderRadius: 6,
                             border: '1px solid var(--border-tan)',
                             background: '#fff',
+                            width: '100%',
                             maxWidth: '100%'
                           }}
                         >

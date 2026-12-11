@@ -52,14 +52,15 @@ export default function TrackOrderPage() {
           e.preventDefault();
           lookupOrder(orderNumber);
         }}
-        style={{ display: 'flex', gap: 10, marginBottom: 24 }}
+        style={{ display: 'flex', gap: 10, marginBottom: 24, flexWrap: 'wrap' }}
       >
         <input
           value={orderNumber}
           onChange={(e) => setOrderNumber(e.target.value)}
           placeholder="Enter Order ID (e.g. WW-2026-1041)"
           style={{
-            flex: 1,
+            flex: '1 1 220px',
+            minWidth: 0,
             padding: '12px 16px',
             borderRadius: 10,
             border: '1.5px solid var(--border-strong)',
@@ -100,7 +101,7 @@ export default function TrackOrderPage() {
           </div>
 
           {/* Step Progress */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 24 }}>
+          <div className="order-steps-grid" style={{ marginBottom: 24 }}>
             {STATUS_STEPS.map((st, idx) => {
               const done = currentIdx >= idx;
               return (

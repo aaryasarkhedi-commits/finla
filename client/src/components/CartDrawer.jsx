@@ -158,7 +158,7 @@ export default function CartDrawer({ allProducts = [] }) {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, fontSize: 10, textAlign: 'center' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(92px, 1fr))', gap: 6, fontSize: 10, textAlign: 'center' }}>
               {(summary.giftTiers || []).map((tier) => {
                 const unlocked = summary.subtotal >= tier.threshold;
                 return (

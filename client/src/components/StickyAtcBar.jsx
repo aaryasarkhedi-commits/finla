@@ -27,17 +27,8 @@ export default function StickyAtcBar({ product, selectedVariantId, onSelectVaria
 
   return (
     <div className="sticky-atc-bar">
-      <div
-        className="container"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 14,
-          flexWrap: 'wrap'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+      <div className="container sticky-atc-inner">
+        <div className="sticky-atc-meta" style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
           <div style={{ width: 44, height: 44, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--border-tan)', flexShrink: 0 }}>
             <SafeImage src={activeVar?.image_url || product.images?.[0]} alt={product.short_title} />
           </div>
@@ -51,7 +42,7 @@ export default function StickyAtcBar({ product, selectedVariantId, onSelectVaria
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+        <div className="sticky-atc-controls">
           <select
             value={activeVar?.id || ''}
             onChange={(e) => onSelectVariant(Number(e.target.value))}

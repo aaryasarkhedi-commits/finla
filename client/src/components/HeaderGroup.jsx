@@ -7,7 +7,8 @@ import {
   PackageCheck,
   LayoutDashboard,
   X,
-  ArrowRight
+  ArrowRight,
+  Menu
 } from 'lucide-react';
 import { useCart } from '../context/CartContext.jsx';
 import { CONCERN_CATEGORIES } from '../data/storefrontData.js';
@@ -19,6 +20,7 @@ export default function HeaderGroup({ allProducts = [] }) {
   const navigate = useNavigate();
 
   const [megaOpen, setMegaOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeConcern, setActiveConcern] = useState(CONCERN_CATEGORIES[0]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -60,19 +62,29 @@ export default function HeaderGroup({ allProducts = [] }) {
       <header className="site-header" onMouseLeave={() => setMegaOpen(false)}>
         <div className="container header-inner">
           {/* Left Navigation */}
-          <nav className="header-nav" aria-label="Main navigation">
+          <div style={{ display: 'flex', alignItems: 'center', minWidth: 0 }}>
             <button
               type="button"
-              className="header-nav-btn"
-              onClick={() => setMegaOpen((v) => !v)}
-              onMouseEnter={() => setMegaOpen(true)}
+              className="mobile-menu-btn"
+              aria-label="Open menu"
+              onClick={() => setMobileMenuOpen(true)}
             >
-              Shop By Concern <ChevronDown size={15} />
+              <Menu size={20} />
             </button>
-            <Link to="/collections">Collections</Link>
-            <a href="/#our-story">Our Story</a>
-            <a href="/#monks-journal">Blogs</a>
-          </nav>
+            <nav className="header-nav" aria-label="Main navigation">
+              <button
+                type="button"
+                className="header-nav-btn"
+                onClick={() => setMegaOpen((v) => !v)}
+                onMouseEnter={() => setMegaOpen(true)}
+              >
+                Shop By Concern <ChevronDown size={15} />
+              </button>
+              <Link to="/collections">Collections</Link>
+              <a href="/#our-story">Our Story</a>
+              <a href="/#monks-journal">Blogs</a>
+            </nav>
+          </div>
 
           {/* Centered Logo */}
           <Link to="/" className="brand-wordmark" aria-label="WellWith Home">
@@ -82,7 +94,7 @@ export default function HeaderGroup({ allProducts = [] }) {
 
           {/* Right Utility Actions */}
           <div className="header-actions">
-            <Link to="/track-order" className="icon-btn" title="Track Order">
+            <Link to="/track-order" className="icon-btn header-utility-mobile-hide" title="Track Order">
               <PackageCheck size={17} />
               <span className="hide-mobile">Track Order</span>
             </Link>
@@ -94,7 +106,7 @@ export default function HeaderGroup({ allProducts = [] }) {
             >
               <Search size={17} />
             </button>
-            <Link to="/admin" className="icon-btn" title="Admin Dashboard">
+            <Link to="/admin" className="icon-btn header-utility-mobile-hide" title="Admin Dashboard">
               <LayoutDashboard size={17} />
               <span className="hide-mobile">Admin</span>
             </Link>
@@ -105,7 +117,7 @@ export default function HeaderGroup({ allProducts = [] }) {
               aria-label="Open Shopping Cart"
             >
               <ShoppingBag size={16} />
-              <span>Cart</span>
+              <span className="cart-label-text">Cart</span>
               <span className="cart-count-pill">{cart.summary.itemCount}</span>
             </button>
           </div>
@@ -148,7 +160,7 @@ export default function HeaderGroup({ allProducts = [] }) {
                   </Link>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 12 }}>
                   {(concernProducts.length > 0 ? concernProducts : allProducts.slice(0, 4)).slice(0, 4).map((prod) => {
                     const firstVar = prod.variants?.[0];
                     return (
@@ -222,6 +234,63 @@ export default function HeaderGroup({ allProducts = [] }) {
           </div>
         )}
       </header>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="mobile-nav-drawer" onClick={() => setMobileMenuOpen(false)}>
+          <div className="mobile-nav-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Mobile Navigation">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14, borderBottom: '1px solid var(--border-tan)' }}>
+              <span className="brand-wordmark" style={{ fontSize: 26 }}>wellwith<sup>™</sup></span>
+              <button
+                type="button"
+                aria-label="Close Menu"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ width: 34, height: 34, borderRadius: '999px', border: '1px solid var(--border-tan)', background: '#fff', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 16 }}>
+              <Link to="/" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Home / Product</Link>
+              <Link to="/collections" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>All Collections</Link>
+              <a href="/#our-story" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Our Story</a>
+              <a href="/#monks-journal" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Blogs (Monk&apos;s Journal)</a>
+              <Link to="/track-order" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Track Order</Link>
+              <Link to="/admin" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Admin Dashboard</Link>
+            </div>
+
+            <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border-tan)' }}>
+              <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange-primary)', textTransform: 'uppercase', marginBottom: 8 }}>
+                Shop By Concern
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {CONCERN_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.name}
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      navigate(`/collections?concern=${encodeURIComponent(cat.name)}`);
+                    }}
+                    style={{
+                      padding: '6px 10px',
+                      borderRadius: 999,
+                      border: '1px solid var(--border-tan)',
+                      background: '#fff',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Right-Hand Search Drawer */}
       {searchOpen && (
@@ -352,3 +421,12 @@ export default function HeaderGroup({ allProducts = [] }) {
     </>
   );
 }
+
+const mobileLinkStyle = {
+  padding: '10px 12px',
+  borderRadius: 10,
+  background: '#fff',
+  border: '1px solid var(--border-tan)',
+  fontWeight: 600,
+  fontSize: 14
+};

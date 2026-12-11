@@ -95,7 +95,7 @@ export default function FooterSection() {
                 WELLWITH INDIA PVT. LTD. • CIN: U10799DL2021PTC383163
               </div>
 
-              <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: 8 }}>
+              <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <input
                   type="email"
                   required
@@ -103,7 +103,8 @@ export default function FooterSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   style={{
-                    flex: 1,
+                    flex: '1 1 180px',
+                    minWidth: 0,
                     padding: '10px 14px',
                     borderRadius: 8,
                     border: '1px solid rgba(255,255,255,0.3)',

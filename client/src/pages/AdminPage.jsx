@@ -214,19 +214,7 @@ export default function AdminPage() {
                 </div>
                 <div style={{ display: 'grid', gap: 8 }}>
                   {prod.variants.map((v) => (
-                    <div
-                      key={v.id}
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: '2fr 1fr 1fr 1fr',
-                        gap: 10,
-                        alignItems: 'center',
-                        padding: '8px 10px',
-                        background: 'var(--bg-ivory)',
-                        borderRadius: 8,
-                        fontSize: 13
-                      }}
-                    >
+                    <div key={v.id} className="admin-variant-row">
                       <div>
                         <strong>{v.label}</strong>
                         <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>SKU: {v.sku}</div>

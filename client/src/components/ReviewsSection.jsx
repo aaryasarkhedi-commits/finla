@@ -80,15 +80,7 @@ export default function ReviewsSection({ productId = 1 }) {
   return (
     <section id="reviews-section" className="section-pad">
       <div className="container">
-        <div
-          style={{
-            background: '#fff',
-            borderRadius: 20,
-            border: '1px solid var(--border-tan)',
-            padding: '32px 28px',
-            boxShadow: 'var(--shadow-card)'
-          }}
-        >
+        <div className="reviews-shell">
           <h2 className="section-heading">Customer Reviews</h2>
 
           {/* Rating Summary + Histogram + Write CTA */}
@@ -320,7 +312,7 @@ export default function ReviewsSection({ productId = 1 }) {
                 onChange={(e) => setForm((f) => ({ ...f, authorName: e.target.value }))}
                 style={inputStyle}
               />
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <div className="form-grid-2">
                 <input
                   type="email"
                   placeholder="Email (optional)"

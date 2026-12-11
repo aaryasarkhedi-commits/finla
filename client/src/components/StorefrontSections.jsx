@@ -145,8 +145,8 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
             <div style={{ textAlign: 'center' }}>
               <div
                 style={{
-                  width: 250,
-                  height: 250,
+                  width: 'min(250px, 68vw)',
+                  height: 'min(250px, 68vw)',
                   margin: '0 auto 20px',
                   borderRadius: '999px',
                   border: '8px solid var(--peach-bar)',
@@ -218,7 +218,7 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
               boxShadow: 'var(--shadow-card)'
             }}
           >
-            <div style={{ maxHeight: 420, overflow: 'hidden' }}>
+            <div style={{ maxHeight: 'clamp(220px, 42vw, 420px)', overflow: 'hidden' }}>
               <SafeImage
                 src="https://wellwithlife.com/cdn/shop/files/BANNER_Orac-Value_SBT-Pulp-Concentrate_a1296124-00f6-4182-82f0-fcf91526ac05.webp"
                 alt="ORAC Antioxidant Comparison Infographic"
@@ -269,11 +269,11 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
               color: '#fff',
               minHeight: 320,
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
               alignItems: 'center'
             }}
           >
-            <div style={{ padding: '40px 44px' }}>
+            <div className="promo-slider-content">
               <span
                 style={{
                   background: 'var(--orange-primary)',
@@ -297,7 +297,7 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
                 {PROMO_SLIDES[sliderIdx].cta} <ArrowRight size={16} />
               </Link>
             </div>
-            <div style={{ height: 320 }}>
+            <div style={{ height: 'clamp(220px, 32vw, 340px)' }}>
               <SafeImage src={PROMO_SLIDES[sliderIdx].image} alt={PROMO_SLIDES[sliderIdx].title} />
             </div>
 
@@ -474,31 +474,20 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(290px, 100%), 1fr))',
               borderRadius: 20,
               overflow: 'hidden',
               border: '1px solid var(--border-tan)',
               boxShadow: 'var(--shadow-card)'
             }}
           >
-            <div style={{ minHeight: 320 }}>
+            <div style={{ minHeight: 'clamp(220px, 32vw, 320px)', maxHeight: 420 }}>
               <SafeImage
                 src="/images/cardinal-bottle.jpg"
                 alt="Cold-pressed botanical concentrate in glass bottle"
               />
             </div>
-            <div
-              style={{
-                background: 'var(--orange-primary)',
-                color: '#fff',
-                padding: '44px 40px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'flex-start',
-                gap: 14
-              }}
-            >
+            <div className="editorial-banner-content">
               <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                 Harvested at 12,000+ Feet
               </span>
@@ -557,19 +546,17 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
                 key={reel.id}
                 onClick={() => setActiveReel(reel)}
                 style={{
-                  minWidth: 245,
-                  maxWidth: 245,
+                  flex: '0 0 clamp(210px, 65vw, 250px)',
                   borderRadius: 16,
                   overflow: 'hidden',
                   border: '1px solid var(--border-tan)',
                   background: '#fff',
                   cursor: 'pointer',
                   scrollSnapAlign: 'start',
-                  boxShadow: 'var(--shadow-card)',
-                  flexShrink: 0
+                  boxShadow: 'var(--shadow-card)'
                 }}
               >
-                <div style={{ height: 300, position: 'relative' }}>
+                <div style={{ height: 'clamp(240px, 45vw, 300px)', position: 'relative' }}>
                   <SafeImage src={reel.thumb} alt={reel.customer} />
                   <div
                     style={{
@@ -633,7 +620,7 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
                   position: 'relative',
                   borderRadius: 18,
                   overflow: 'hidden',
-                  height: 320,
+                  height: 'clamp(230px, 32vw, 320px)',
                   border: '1px solid var(--border-tan)',
                   display: 'block'
                 }}
