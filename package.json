@@ -1,0 +1,12 @@
+{
+  "name": "wellwith-d2c-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack D2C wellness e-commerce storefront with Express/SQLite backend and React/Vite frontend",
+  "scripts": {
+    "dev:server": "node server/src/index.js",
+    "build:client": "npm --prefix client run build",
+    "start": "node server/src/index.js",
+    "test:server": "node --test server/tests/api.test.js"
+  }
+}
