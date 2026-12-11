@@ -156,8 +156,8 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
                 }}
               >
                 <SafeImage
-                  src="https://wellwithlife.com/cdn/shop/files/sea-buckthorn-pulp-concentrate.webp"
-                  alt="Sea Buckthorn Berry"
+                  src="/images/cardinal-bottle.jpg"
+                  alt="Cardinal Botanical Concentrate"
                 />
               </div>
               <Link to="/collections" className="btn-olive-pill">
@@ -483,8 +483,8 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
           >
             <div style={{ minHeight: 320 }}>
               <SafeImage
-                src="https://wellwithlife.com/cdn/shop/files/women-drinking-sea-buckthorn-juice.webp"
-                alt="High-altitude Ladakh sea buckthorn harvest"
+                src="/images/cardinal-bottle.jpg"
+                alt="Cold-pressed botanical concentrate in glass bottle"
               />
             </div>
             <div

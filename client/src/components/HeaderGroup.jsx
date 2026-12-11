@@ -56,21 +56,7 @@ export default function HeaderGroup({ allProducts = [] }) {
         <span>Use Code: <strong>WELLCOME5</strong></span>
       </div>
 
-      {/* 2. Soft Peach Announcement Marquee */}
-      <div className="peach-marquee">
-        <div className="marquee-track">
-          <span>📺 As seen on SHARK TANK Season 5!</span>
-          <span>🎁 Spend More, Get More Freebies Up to ₹2000</span>
-          <span>🚀 BLACK FRIDAY SALE IS LIVE! Get Up to 40% OFF</span>
-          <span>🏔️ 100% Wild-Harvested Ladakh Sea Buckthorn</span>
-          <span>📺 As seen on SHARK TANK Season 5!</span>
-          <span>🎁 Spend More, Get More Freebies Up to ₹2000</span>
-          <span>🚀 BLACK FRIDAY SALE IS LIVE! Get Up to 40% OFF</span>
-          <span>🏔️ 100% Wild-Harvested Ladakh Sea Buckthorn</span>
-        </div>
-      </div>
-
-      {/* 3. Sticky Header */}
+      {/* 2. Sticky Header */}
       <header className="site-header" onMouseLeave={() => setMegaOpen(false)}>
         <div className="container header-inner">
           {/* Left Navigation */}

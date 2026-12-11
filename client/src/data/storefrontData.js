@@ -3,7 +3,7 @@ export const CONCERN_CATEGORIES = [
     name: 'Skin Care',
     desc: 'Omega-7 & Vitamin C glow formulas',
     promoTitle: 'Radiant Skin From Within',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/sea-buckthorn-pulp-concentrate.webp'
+    promoImg: '/images/cardinal-bottle.jpg'
   },
   {
     name: 'Hair Care',
@@ -59,21 +59,21 @@ export const TRUST_STRIP_ITEMS = [
 
 export const VIDEO_GRID_CARDS = [
   {
-    tag: '12x Vitamin C',
-    title: 'Raw Cold-Pressed Berry Pulp',
-    desc: 'Unfiltered Himalayan berries pressed at low temperature to protect heat-sensitive antioxidants.',
-    image: 'https://wellwithlife.com/cdn/shop/files/vitamin-c-content-in-wellwith-sea-buckthorn-pulp.jpg'
+    tag: '500ml Concentrate',
+    title: 'Cold-Pressed Desert Botanical',
+    desc: 'Rich in iron, calcium & antioxidants — sealed in hermetic 500ml amber-rimmed glass for daily ritual.',
+    image: '/images/cardinal-bottle.jpg'
   },
   {
-    tag: 'Rare Omega 3·6·7·9',
-    title: 'Complete Fatty Acid Matrix',
-    desc: 'Supports collagen synthesis, skin barrier hydration, and smooth gut mucosal comfort.',
-    image: 'https://wellwithlife.com/cdn/shop/files/wellwith-sea-buckthorn-juice-is-rich-in-omega-fatty-acids.jpg'
+    tag: '4-Stage Extraction',
+    title: 'Pure Physical Micro-Filtration',
+    desc: 'Hand-picked fruit → cold-pressed micro-filter → vacuum nutrient reduction → gold-cap glass bottling.',
+    image: '/images/cardinal-anatomy.jpg'
   },
   {
     tag: 'Zero Added Sugar',
     title: 'Real Fruit, Real Golden Oil',
-    desc: 'Every bottle keeps its natural floating berry oil layer — zero synthetic thickeners or sweeteners.',
+    desc: 'Every bottle preserves natural phytonutrients — zero synthetic thickeners, colors, or sweeteners.',
     image: 'https://wellwithlife.com/cdn/shop/files/showing-the-sea-buckthorn-juice-quality.jpg'
   }
 ];
@@ -124,18 +124,18 @@ export const CAREFULLY_SOURCED_BADGES = [
 
 export const PROMO_SLIDES = [
   {
-    badge: 'SHARK TANK SEASON 5 FEATURED',
-    title: 'Wild Ladakh Sea Buckthorn — Purest Daily Ritual',
+    badge: '4-STAGE COLD-PRESS EXTRACTION',
+    title: 'Nutrient-Dense Reduction Sealed in 500ml Glass',
     subtitle: 'Up to 27% OFF on Multi-Bottle Packs + Free Pan-India Delivery + Free Gifts up to ₹1,180',
     cta: 'Shop Value Packs',
-    image: 'https://wellwithlife.com/cdn/shop/files/BANNER-4-Personal-Care.webp'
+    image: '/images/cardinal-anatomy.jpg'
   },
   {
-    badge: 'IIT JAMMU & NABL TESTED',
-    title: '10 ml Daily = 12x More Vitamin C Than Oranges',
+    badge: 'HEMOGLOBIN & IMMUNITY BOOSTER',
+    title: 'Rich in Iron, Calcium & Bioactive Antioxidants',
     subtitle: 'Cold-pressed without added sugar or synthetic colors. Use WELLCOME5 for an extra 5% OFF.',
     cta: 'Explore Collection',
-    image: 'https://wellwithlife.com/cdn/shop/files/BANNER_Orac-Value_SBT-Pulp-Concentrate_a1296124-00f6-4182-82f0-fcf91526ac05.webp'
+    image: '/images/cardinal-bottle.jpg'
   }
 ];
 
@@ -191,9 +191,9 @@ export const CATEGORY_CARDS = [
   },
   {
     title: 'Super Nutrition',
-    desc: 'Cold-pressed Ladakh sea buckthorn pulp & functional blends',
+    desc: 'Cold-pressed botanical concentrates & functional daily blends',
     category: 'Super Nutrition',
-    image: 'https://wellwithlife.com/cdn/shop/files/sea-buckthorn-pulp-concentrate.webp'
+    image: '/images/cardinal-bottle.jpg'
   },
   {
     title: 'Super Self-Care',

@@ -30,10 +30,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background-color: var(--bg-cream);
   color: var(--text-dark);
   font-family: var(--font-body);
@@ -90,34 +92,6 @@ img {
   border-radius: 999px;
   font-size: 11px;
   text-transform: uppercase;
-}
-
-.peach-marquee {
-  background: var(--peach-bar);
-  color: var(--text-dark);
-  height: 38px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--border-tan);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.marquee-track {
-  display: flex;
-  gap: 48px;
-  white-space: nowrap;
-  animation: marqueeScroll 28s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
 }
 
 /* Header */

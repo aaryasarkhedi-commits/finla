@@ -1,6 +1,30 @@
 export function seedIfEmpty(db) {
+  const flagshipGallery = [
+    '/images/cardinal-bottle.jpg',
+    '/images/cardinal-anatomy.jpg',
+    'https://wellwithlife.com/cdn/shop/files/women-drinking-sea-buckthorn-juice.webp',
+    'https://wellwithlife.com/cdn/shop/files/nutritional-information-of-wellwith-sea-buckthorn-juice.jpg_1.jpg',
+    'https://wellwithlife.com/cdn/shop/files/wellwith-sea-buckthorn-pulp-lab-test-report-iit-jammu.webp',
+    'https://wellwithlife.com/cdn/shop/files/vitamin-c-content-in-wellwith-sea-buckthorn-pulp.jpg',
+    'https://wellwithlife.com/cdn/shop/files/showing-the-health-benefits-of-drinking-sea-buckthorn-juice-pulp.jpg',
+    'https://wellwithlife.com/cdn/shop/files/wellwith-sea-buckthorn-juice-is-rich-in-omega-fatty-acids.jpg',
+    'https://wellwithlife.com/cdn/shop/files/showing-the-sea-buckthorn-juice-quality.jpg'
+  ];
+
   const existing = db.prepare('SELECT COUNT(*) AS count FROM products').get();
-  if (existing.count > 0) return;
+  if (existing.count > 0) {
+    // Ensure existing local/seeded DB also reflects updated local actual product images
+    db.prepare('UPDATE products SET images = ? WHERE slug = ? AND images NOT LIKE ?').run(
+      JSON.stringify(flagshipGallery),
+      'wellwith-sea-buckthorn-juice-300ml',
+      '%/images/cardinal-bottle.jpg%'
+    );
+    db.prepare('UPDATE product_variants SET image_url = ? WHERE sku = ?').run(
+      '/images/cardinal-bottle.jpg',
+      '8906203570055'
+    );
+    return;
+  }
 
   const insertProduct = db.prepare(`
     INSERT INTO products (
@@ -19,20 +43,6 @@ export function seedIfEmpty(db) {
   `);
 
   // 1. Flagship Product: Sea Buckthorn Juice (Pulp) 300ml
-  const flagshipGallery = [
-    'https://wellwithlife.com/cdn/shop/files/sea-buckthorn-pulp-concentrate.webp',
-    'https://wellwithlife.com/cdn/shop/files/women-drinking-sea-buckthorn-juice.webp',
-    'https://wellwithlife.com/cdn/shop/files/nutritional-information-of-wellwith-sea-buckthorn-juice.jpg_1.jpg',
-    'https://wellwithlife.com/cdn/shop/files/wellwith-sea-buckthorn-pulp-lab-test-report-iit-jammu.webp',
-    'https://wellwithlife.com/cdn/shop/files/vitamin-c-content-in-wellwith-sea-buckthorn-pulp.jpg',
-    'https://wellwithlife.com/cdn/shop/files/showing-the-health-benefits-of-drinking-sea-buckthorn-juice-pulp.jpg',
-    'https://wellwithlife.com/cdn/shop/files/wellwith-sea-buckthorn-juice-is-rich-in-omega-fatty-acids.jpg',
-    'https://wellwithlife.com/cdn/shop/files/showing-the-sea-buckthorn-juice-quality.jpg',
-    'https://wellwithlife.com/cdn/shop/files/8_3169b106-6afa-4903-b16c-8c9cbe0ddb99.jpg',
-    'https://wellwithlife.com/cdn/shop/files/9_92650c44-9e49-4f8e-81d1-39686d8c11f9.jpg',
-    'https://wellwithlife.com/cdn/shop/files/10_2.jpg'
-  ];
-
   const flagshipAccordions = [
     {
       key: 'description',
@@ -103,7 +113,7 @@ export function seedIfEmpty(db) {
   );
 
   const flagshipId = flagshipRes.lastInsertRowid;
-  insertVariant.run(flagshipId, '15 Days - Pulp x 1 bottle', '⚡ Starter Pack', 'Save 11%', 749, 849, '8906203570055', 120, 1, 'https://wellwithlife.com/cdn/shop/files/SBT-Packs-1.webp');
+  insertVariant.run(flagshipId, '15 Days - Pulp x 1 bottle', '⚡ Starter Pack', 'Save 11%', 749, 849, '8906203570055', 120, 1, '/images/cardinal-bottle.jpg');
   insertVariant.run(flagshipId, '1 Month - Pulp x 2 bottles', 'Result Oriented', 'Save 16%', 1420, 1698, '8906203570307', 85, 2, 'https://wellwithlife.com/cdn/shop/files/SBT-Packs-2.webp');
   insertVariant.run(flagshipId, '2 Months - Pulp x 4 bottles', 'Value For Money', 'Save 21%', 2656, 3396, '8906203570057', 64, 3, 'https://wellwithlife.com/cdn/shop/files/SBT-Packs-4.webp');
   insertVariant.run(flagshipId, '3 Months - Pulp x 6 bottles', 'Power Deal', 'Save 27%', 3696, 5094, '8906203570059', 42, 4, 'https://wellwithlife.com/cdn/shop/files/SBT-Packs-6.webp');
