@@ -1,22 +1,26 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { apiFetch } from '../api/client.js';
 import DesertHeroBanner from '../components/DesertHeroBanner.jsx';
 import ProductHero from '../components/ProductHero.jsx';
-import StickyAtcBar from '../components/StickyAtcBar.jsx';
 import StorefrontSections from '../components/StorefrontSections.jsx';
+import InquirySection from '../components/InquirySection.jsx';
 import ReviewsSection from '../components/ReviewsSection.jsx';
 import FaqSection from '../components/FaqSection.jsx';
 
-export default function ProductPage() {
+export default function ProductPage({ allProducts = [] }) {
+  const [searchParams] = useSearchParams();
   const [product, setProduct] = useState(null);
   const [related, setRelated] = useState([]);
-  const [fbtProducts, setFbtProducts] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [faqs, setFaqs] = useState([]);
-  const [selectedVariantId, setSelectedVariantId] = useState(null);
+  const [preselectedProduct, setPreselectedProduct] = useState(searchParams.get('product') || '');
   const [loading, setLoading] = useState(true);
 
-  const atcSectionRef = useRef(null);
+  useEffect(() => {
+    const paramProd = searchParams.get('product');
+    if (paramProd) setPreselectedProduct(paramProd);
+  }, [searchParams]);
 
   useEffect(() => {
     let active = true;
@@ -31,12 +35,8 @@ export default function ProductPage() {
         if (!active) return;
         setProduct(prodData.product);
         setRelated(prodData.related || []);
-        setFbtProducts(prodData.fbtProducts || []);
         setBlogs(blogData.blogs || []);
         setFaqs(faqData.faqs || []);
-        if (prodData.product?.variants?.[0]) {
-          setSelectedVariantId(prodData.product.variants[0].id);
-        }
       } catch (err) {
         console.error('Failed to load storefront:', err);
       } finally {
@@ -52,7 +52,7 @@ export default function ProductPage() {
   if (loading) {
     return (
       <div className="container" style={{ padding: '80px 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: 18, fontWeight: 600 }}>Loading WellWith Storefront...</div>
+        <div style={{ fontSize: 18, fontWeight: 600 }}>Loading Showcase...</div>
       </div>
     );
   }
@@ -63,24 +63,23 @@ export default function ProductPage() {
 
       <ProductHero
         product={product}
-        fbtProducts={fbtProducts}
-        selectedVariantId={selectedVariantId}
-        onSelectVariant={setSelectedVariantId}
-        atcSectionRef={atcSectionRef}
+        onInquireProduct={(title) => setPreselectedProduct(title)}
       />
 
-      <StorefrontSections relatedProducts={related} blogs={blogs} />
+      <StorefrontSections
+        relatedProducts={related}
+        blogs={blogs}
+        onInquireProduct={(title) => setPreselectedProduct(title)}
+      />
+
+      <InquirySection
+        products={allProducts.length > 0 ? allProducts : related}
+        preselectedProduct={preselectedProduct}
+      />
 
       <ReviewsSection productId={product?.id || 1} />
 
       <FaqSection faqs={faqs} />
-
-      <StickyAtcBar
-        product={product}
-        selectedVariantId={selectedVariantId}
-        onSelectVariant={setSelectedVariantId}
-        targetRef={atcSectionRef}
-      />
     </main>
   );
 }

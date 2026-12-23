@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Star } from 'lucide-react';
-import { apiFetch, formatINR } from '../api/client.js';
-import { useCart } from '../context/CartContext.jsx';
+import { apiFetch } from '../api/client.js';
 import { CONCERN_CATEGORIES } from '../data/storefrontData.js';
 import SafeImage from '../components/SafeImage.jsx';
 
@@ -10,13 +9,11 @@ const CATEGORIES = ['All', 'Super Nutrition', 'Super Supplements', 'Super Self-C
 
 export default function CollectionPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { addItem } = useCart();
 
   const activeCategory = searchParams.get('category') || 'All';
   const activeConcern = searchParams.get('concern') || '';
 
   const [products, setProducts] = useState([]);
-  const [selectedVars, setSelectedVars] = useState({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -47,7 +44,7 @@ export default function CollectionPage() {
         <div className="breadcrumbs" style={{ paddingTop: 0 }}>
           <Link to="/">Home</Link>
           <span>›</span>
-          <span>Collections</span>
+          <span>Catalog</span>
           {activeConcern && (
             <>
               <span>›</span>
@@ -55,11 +52,11 @@ export default function CollectionPage() {
             </>
           )}
         </div>
-        <h1 style={{ fontSize: 32, marginBottom: 6 }}>
-          {activeConcern ? `${activeConcern} Collection` : activeCategory === 'All' ? 'All WellWith Superfoods' : activeCategory}
+        <h1 style={{ fontSize: 'clamp(24px, 3vw, 32px)', marginBottom: 6 }}>
+          {activeConcern ? `${activeConcern} Catalog` : activeCategory === 'All' ? 'All Botanical Formulations' : activeCategory}
         </h1>
         <p style={{ margin: 0, color: 'var(--text-muted)' }}>
-          Wild-harvested Ladakh Sea Buckthorn formulas crafted for daily cellular nourishment.
+          Explore our cold-pressed desert concentrates and submit an inquiry for product specs, retail, or bulk supply.
         </p>
       </div>
 
@@ -137,7 +134,7 @@ export default function CollectionPage() {
       </div>
 
       {loading ? (
-        <p>Loading products...</p>
+        <p>Loading catalog...</p>
       ) : products.length === 0 ? (
         <div style={{ background: '#fff', padding: 36, borderRadius: 16, border: '1px solid var(--border-tan)', textAlign: 'center' }}>
           <p>No products matched that filter.</p>
@@ -151,77 +148,34 @@ export default function CollectionPage() {
         </div>
       ) : (
         <div className="cards-4-grid">
-          {products.map((prod) => {
-            const vId = selectedVars[prod.id] || prod.variants?.[0]?.id;
-            const activeVar = prod.variants?.find((v) => v.id === vId) || prod.variants?.[0];
-            const discountPct = activeVar
-              ? Math.round(((activeVar.mrp - activeVar.price) / activeVar.mrp) * 100)
-              : 0;
-
-            return (
-              <div key={prod.id} className="product-card">
-                <Link to={prod.slug === 'wellwith-sea-buckthorn-juice-300ml' ? '/' : '#'} className="product-card-img">
-                  <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
-                </Link>
-                <div className="product-card-body">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
-                    <span style={{ fontWeight: 700, color: 'var(--olive-dark)' }}>{prod.category}</span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 600 }}>
-                      <Star size={12} fill="var(--olive-dark)" stroke="var(--olive-dark)" /> {prod.rating_avg}
-                    </span>
-                  </div>
-                  <h3 style={{ fontSize: 15, fontWeight: 600 }}>{prod.short_title}</h3>
-                  <p style={{ margin: 0, fontSize: 12, color: 'var(--text-muted)' }}>{prod.subtitle}</p>
-
-                  {activeVar && (
-                    <>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 6 }}>
-                        <strong style={{ color: 'var(--orange-primary)', fontSize: 17 }}>
-                          {formatINR(activeVar.price)}
-                        </strong>
-                        <span style={{ fontSize: 12, textDecoration: 'line-through', color: 'var(--text-muted)' }}>
-                          {formatINR(activeVar.mrp)}
-                        </span>
-                        {discountPct > 0 && (
-                          <span className="verified-badge">{discountPct}% OFF</span>
-                        )}
-                      </div>
-
-                      <select
-                        value={activeVar.id}
-                        onChange={(e) =>
-                          setSelectedVars((prev) => ({ ...prev, [prod.id]: Number(e.target.value) }))
-                        }
-                        style={{
-                          marginTop: 'auto',
-                          padding: '8px 10px',
-                          borderRadius: 8,
-                          border: '1px solid var(--border-tan)',
-                          fontSize: 12,
-                          fontWeight: 600
-                        }}
-                      >
-                        {(prod.variants || []).map((v) => (
-                          <option key={v.id} value={v.id}>
-                            {v.label} — {formatINR(v.price)}
-                          </option>
-                        ))}
-                      </select>
-
-                      <button
-                        type="button"
-                        className="btn-orange"
-                        style={{ width: '100%', padding: '10px 14px', fontSize: 13 }}
-                        onClick={() => addItem(prod.id, activeVar.id, 1, true)}
-                      >
-                        Add to Cart
-                      </button>
-                    </>
-                  )}
+          {products.map((prod) => (
+            <div key={prod.id} className="product-card">
+              <Link to="/" className="product-card-img">
+                <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
+              </Link>
+              <div className="product-card-body">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12 }}>
+                  <span style={{ fontWeight: 700, color: 'var(--olive-dark)' }}>{prod.category}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 600 }}>
+                    <Star size={12} fill="var(--olive-dark)" stroke="var(--olive-dark)" /> {prod.rating_avg}
+                  </span>
                 </div>
+                <h3 style={{ fontSize: 15, fontWeight: 600 }}>{prod.short_title}</h3>
+                <p style={{ margin: 0, fontSize: 12, color: 'var(--text-muted)' }}>{prod.subtitle}</p>
+                <div style={{ fontSize: 11.5, color: 'var(--olive-dark)', fontWeight: 600 }}>
+                  {prod.servings_note}
+                </div>
+
+                <Link
+                  to={`/?product=${encodeURIComponent(prod.short_title)}#inquiry-section`}
+                  className="btn-orange"
+                  style={{ width: '100%', padding: '10px 14px', fontSize: 13, marginTop: 'auto' }}
+                >
+                  Send Inquiry
+                </Link>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       )}
     </main>

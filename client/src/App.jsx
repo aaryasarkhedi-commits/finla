@@ -4,12 +4,9 @@ import { CartProvider } from './context/CartContext.jsx';
 import { apiFetch } from './api/client.js';
 import HeaderGroup from './components/HeaderGroup.jsx';
 import FooterSection from './components/FooterSection.jsx';
-import CartDrawer from './components/CartDrawer.jsx';
-import CheckoutModal from './components/CheckoutModal.jsx';
 import ProductPage from './pages/ProductPage.jsx';
 import CollectionPage from './pages/CollectionPage.jsx';
-import TrackOrderPage from './pages/TrackOrderPage.jsx';
-import AdminPage from './pages/AdminPage.jsx';
+import InquiriesPage from './pages/InquiriesPage.jsx';
 
 export default function App() {
   const [allProducts, setAllProducts] = useState([]);
@@ -27,16 +24,13 @@ export default function App() {
           <HeaderGroup allProducts={allProducts} />
           <div style={{ flex: 1 }}>
             <Routes>
-              <Route path="/" element={<ProductPage />} />
-              <Route path="/products/wellwith-sea-buckthorn-juice-300ml" element={<ProductPage />} />
+              <Route path="/" element={<ProductPage allProducts={allProducts} />} />
+              <Route path="/products/wellwith-sea-buckthorn-juice-300ml" element={<ProductPage allProducts={allProducts} />} />
               <Route path="/collections" element={<CollectionPage />} />
-              <Route path="/track-order" element={<TrackOrderPage />} />
-              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/inquiries" element={<InquiriesPage />} />
             </Routes>
           </div>
           <FooterSection />
-          <CartDrawer allProducts={allProducts} />
-          <CheckoutModal />
         </div>
       </CartProvider>
     </BrowserRouter>

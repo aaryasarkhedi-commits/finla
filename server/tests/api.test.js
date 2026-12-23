@@ -163,3 +163,38 @@ test('Admin API returns overview and updates order status', async () => {
   assert.equal(patchRes.status, 200);
   assert.equal(patchRes.data.order.order_status, 'delivered');
 });
+
+test('Inquiries API supports submitting, listing, updating status/notes, and deleting', async () => {
+  const createRes = await api('/api/inquiries', {
+    method: 'POST',
+    body: JSON.stringify({
+      fullName: 'Vikram Shah',
+      email: 'vikram@example.com',
+      phone: '9988776655',
+      companyOrCity: 'Ahmedabad',
+      inquiryType: 'Wholesale / Retail',
+      productInterest: 'Desert Prickly Pear Concentrate 500ml',
+      quantityEstimate: '50 bottles',
+      message: 'Please share distributor catalog and specs.'
+    })
+  });
+  assert.equal(createRes.status, 201);
+  assert.ok(createRes.data.inquiry.inquiry_number.startsWith('INQ-2026-'));
+  const inqId = createRes.data.inquiry.id;
+
+  const listRes = await api('/api/inquiries?status=new');
+  assert.equal(listRes.status, 200);
+  assert.ok(listRes.data.inquiries.some((i) => i.id === inqId));
+
+  const patchRes = await api(`/api/inquiries/${inqId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'contacted', adminNotes: 'Called customer' })
+  });
+  assert.equal(patchRes.status, 200);
+  assert.equal(patchRes.data.inquiry.status, 'contacted');
+  assert.equal(patchRes.data.inquiry.admin_notes, 'Called customer');
+
+  const delRes = await api(`/api/inquiries/${inqId}`, { method: 'DELETE' });
+  assert.equal(delRes.status, 200);
+  assert.equal(delRes.data.deleted, true);
+});

@@ -23,8 +23,6 @@ import {
   REEL_STORIES,
   CATEGORY_CARDS
 } from '../data/storefrontData.js';
-import { useCart } from '../context/CartContext.jsx';
-import { formatINR } from '../api/client.js';
 import SafeImage from './SafeImage.jsx';
 
 function TrustIcon({ name }) {
@@ -37,10 +35,8 @@ function TrustIcon({ name }) {
   }
 }
 
-export default function StorefrontSections({ relatedProducts = [], blogs = [] }) {
-  const { addItem } = useCart();
+export default function StorefrontSections({ relatedProducts = [], blogs = [], onInquireProduct }) {
   const [sliderIdx, setSliderIdx] = useState(0);
-  const [recVariants, setRecVariants] = useState({});
   const [activeReel, setActiveReel] = useState(null);
   const [activeBlog, setActiveBlog] = useState(null);
   const reelsRef = useRef(null);
@@ -294,9 +290,9 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
               <p style={{ color: 'rgba(255,255,255,0.82)', marginBottom: 20 }}>
                 {PROMO_SLIDES[sliderIdx].subtitle}
               </p>
-              <Link to="/collections" className="btn-orange">
+              <a href="#inquiry-section" className="btn-orange">
                 {PROMO_SLIDES[sliderIdx].cta} <ArrowRight size={16} />
-              </Link>
+              </a>
             </div>
             <div style={{ height: 'clamp(220px, 32vw, 340px)' }}>
               <SafeImage src={PROMO_SLIDES[sliderIdx].image} alt={PROMO_SLIDES[sliderIdx].title} />
@@ -353,117 +349,64 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
         </div>
       </section>
 
-      {/* 9. Our Recommendations (4-Column Grid) */}
+      {/* 9. Our Product Showcase Range (4-Column Grid — Inquiry Only) */}
       {relatedProducts.length > 0 && (
         <section className="section-pad">
           <div className="container">
-            <h2 className="section-heading">Our Recommendations</h2>
+            <h2 className="section-heading">Explore Our Formulations</h2>
             <p className="section-subheading">
-              Pair your morning Sea Buckthorn ritual with targeted Ladakh botanicals.
+              Discover our cold-pressed botanical concentrates — select any item to send a direct product or bulk inquiry.
             </p>
             <div className="cards-4-grid">
-              {relatedProducts.slice(0, 4).map((prod) => {
-                const chosenVarId = recVariants[prod.id] || prod.variants?.[0]?.id;
-                const activeVar = prod.variants?.find((v) => v.id === chosenVarId) || prod.variants?.[0];
-                const discountPct = activeVar
-                  ? Math.round(((activeVar.mrp - activeVar.price) / activeVar.mrp) * 100)
-                  : 0;
-
-                return (
-                  <div key={prod.id} className="product-card">
-                    <div className="product-card-img">
-                      <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
-                    </div>
-                    <div className="product-card-body">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600 }}>
-                        <Star size={13} fill="var(--olive-dark)" stroke="var(--olive-dark)" />
-                        <span>{prod.rating_avg}</span>
-                        <span style={{ color: 'var(--text-muted)' }}>({prod.rating_count})</span>
-                      </div>
-
-                      <h3 style={{ fontSize: 15, fontWeight: 600, lineHeight: 1.35 }}>
-                        {prod.short_title}
-                      </h3>
-
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-                        {(prod.benefit_tags || []).slice(0, 2).map((t) => (
-                          <span
-                            key={t}
-                            style={{
-                              fontSize: 10,
-                              fontWeight: 700,
-                              padding: '2px 7px',
-                              borderRadius: 999,
-                              background: 'var(--olive-tint)',
-                              color: 'var(--olive-dark)'
-                            }}
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                      {activeVar && (
-                        <>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
-                            <strong style={{ color: 'var(--orange-primary)', fontSize: 17 }}>
-                              {formatINR(activeVar.price)}
-                            </strong>
-                            <span style={{ fontSize: 12, textDecoration: 'line-through', color: 'var(--text-muted)' }}>
-                              {formatINR(activeVar.mrp)}
-                            </span>
-                            {discountPct > 0 && (
-                              <span
-                                style={{
-                                  background: 'var(--sage-bg)',
-                                  color: 'var(--sage-text)',
-                                  fontSize: 11,
-                                  fontWeight: 700,
-                                  padding: '2px 7px',
-                                  borderRadius: 999
-                                }}
-                              >
-                                {discountPct}% OFF
-                              </span>
-                            )}
-                          </div>
-
-                          <select
-                            value={activeVar.id}
-                            onChange={(e) =>
-                              setRecVariants((prev) => ({ ...prev, [prod.id]: Number(e.target.value) }))
-                            }
-                            style={{
-                              marginTop: 'auto',
-                              padding: '8px 10px',
-                              borderRadius: 8,
-                              border: '1px solid var(--border-tan)',
-                              background: 'var(--bg-ivory)',
-                              fontSize: 12,
-                              fontWeight: 600
-                            }}
-                          >
-                            {(prod.variants || []).map((v) => (
-                              <option key={v.id} value={v.id}>
-                                {v.label} — {formatINR(v.price)}
-                              </option>
-                            ))}
-                          </select>
-
-                          <button
-                            type="button"
-                            className="btn-orange"
-                            style={{ width: '100%', padding: '10px 14px', fontSize: 13 }}
-                            onClick={() => addItem(prod.id, activeVar.id, 1, true)}
-                          >
-                            Add to Cart
-                          </button>
-                        </>
-                      )}
-                    </div>
+              {relatedProducts.slice(0, 4).map((prod) => (
+                <div key={prod.id} className="product-card">
+                  <div className="product-card-img">
+                    <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
                   </div>
-                );
-              })}
+                  <div className="product-card-body">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 600 }}>
+                      <Star size={13} fill="var(--olive-dark)" stroke="var(--olive-dark)" />
+                      <span>{prod.rating_avg}</span>
+                      <span style={{ color: 'var(--text-muted)' }}>({prod.rating_count})</span>
+                    </div>
+
+                    <h3 style={{ fontSize: 15, fontWeight: 600, lineHeight: 1.35 }}>
+                      {prod.short_title}
+                    </h3>
+
+                    <p style={{ margin: 0, fontSize: 12.5, color: 'var(--text-muted)' }}>
+                      {prod.subtitle}
+                    </p>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 6 }}>
+                      {(prod.benefit_tags || []).slice(0, 2).map((t) => (
+                        <span
+                          key={t}
+                          style={{
+                            fontSize: 10,
+                            fontWeight: 700,
+                            padding: '2px 7px',
+                            borderRadius: 999,
+                            background: 'var(--olive-tint)',
+                            color: 'var(--olive-dark)'
+                          }}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <a
+                      href="#inquiry-section"
+                      className="btn-orange"
+                      style={{ width: '100%', padding: '10px 14px', fontSize: 13, marginTop: 'auto' }}
+                      onClick={() => onInquireProduct?.(prod.short_title)}
+                    >
+                      Inquire Now
+                    </a>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
