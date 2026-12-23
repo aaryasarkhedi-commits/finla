@@ -33,8 +33,8 @@ export default function FaqSection({ faqs = [] }) {
               }}
             >
               <SafeImage
-                src="https://wellwithlife.com/cdn/shop/files/branch-sea-buckthorn-isolated-white-background_1_500x.png"
-                alt="Sea Buckthorn Branch Illustration"
+                src="/images/offroot-why-choose.jpeg"
+                alt="Why Choose Off Root Desert Botanical"
               />
             </div>
           </div>

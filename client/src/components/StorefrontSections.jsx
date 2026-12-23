@@ -156,8 +156,8 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
                 }}
               >
                 <SafeImage
-                  src="/images/cardinal-bottle.jpg"
-                  alt="Cardinal Botanical Concentrate"
+                  src="/images/offroot-bottle-front.jpeg"
+                  alt="Desert Prickly Pear Concentrate Bottle"
                 />
               </div>
               <Link to="/collections" className="btn-olive-pill">
@@ -220,8 +220,9 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
           >
             <div style={{ maxHeight: 'clamp(220px, 42vw, 420px)', overflow: 'hidden' }}>
               <SafeImage
-                src="https://wellwithlife.com/cdn/shop/files/BANNER_Orac-Value_SBT-Pulp-Concentrate_a1296124-00f6-4182-82f0-fcf91526ac05.webp"
-                alt="ORAC Antioxidant Comparison Infographic"
+                src="/images/offroot-nutrition-powerhouse.jpeg"
+                alt="Nutritional Powerhouse Infographic"
+                style={{ objectFit: 'contain', background: '#fff' }}
               />
             </div>
             <div
@@ -483,7 +484,7 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [] })
           >
             <div style={{ minHeight: 'clamp(220px, 32vw, 320px)', maxHeight: 420 }}>
               <SafeImage
-                src="/images/cardinal-bottle.jpg"
+                src="/images/offroot-drink-iron.png"
                 alt="Cold-pressed botanical concentrate in glass bottle"
               />
             </div>

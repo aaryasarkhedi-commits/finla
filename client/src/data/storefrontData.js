@@ -1,141 +1,141 @@
 export const CONCERN_CATEGORIES = [
   {
     name: 'Skin Care',
-    desc: 'Omega-7 & Vitamin C glow formulas',
+    desc: 'Betalain antioxidants & daily glow formulas',
     promoTitle: 'Radiant Skin From Within',
-    promoImg: '/images/cardinal-bottle.jpg'
+    promoImg: '/images/offroot-bottle-front.jpeg'
   },
   {
     name: 'Hair Care',
-    desc: 'Follicle nourishment & antioxidant boost',
-    promoTitle: 'Stronger Roots & Shine',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/omega-7-sea-buckthorn-oil-capsules.webp'
+    desc: 'Iron & follicle nourishment boost',
+    promoTitle: 'Stronger Roots & Vitality',
+    promoImg: '/images/cardinal-bottle.jpeg'
   },
   {
     name: 'Joint Pain',
-    desc: 'Lakadong turmeric & Omega-7 mobility',
-    promoTitle: 'Everyday Joint Comfort',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/sea-buckthorn-juice-with-turmeric.webp'
+    desc: 'Calcium & plant-based anti-inflammatory care',
+    promoTitle: 'Everyday Bone & Joint Support',
+    promoImg: '/images/offroot-drink-iron.png'
   },
   {
     name: 'Gut Health',
-    desc: 'Mucosal soothing & digestive balance',
-    promoTitle: 'Gentle Morning Gut Tonic',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/women-drinking-sea-buckthorn-juice.webp'
+    desc: 'Gentle morning hydration & digestive balance',
+    promoTitle: 'Your 30-Second Morning Ritual',
+    promoImg: '/images/offroot-morning-ritual.png'
   },
   {
     name: 'Diabetes Care',
-    desc: 'Jamun, Karela & Sea Buckthorn support',
+    desc: '0g added sugar & keto-friendly desert concentrate',
     promoTitle: 'Steady Metabolic Wellness',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/diawell-sea-buckthorn-juice-for-diabetes.webp'
+    promoImg: '/images/offroot-bottle-back.png'
   },
   {
     name: 'Weight Management',
-    desc: 'Metabolic fiber & cellular energy',
+    desc: '48 kcal per 100g & clean cellular energy',
     promoTitle: 'Clean Daily Vitality',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/SBT-Packs-2.webp'
+    promoImg: '/images/offroot-why-choose.jpeg'
   },
   {
     name: 'Men Wellness',
-    desc: 'Stamina, recovery & immunity defense',
+    desc: 'Hemoglobin, oxygenation & stamina defense',
     promoTitle: 'Daily Performance Fuel',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/SBT-Packs-4.webp'
+    promoImg: '/images/offroot-nutrition-powerhouse.jpeg'
   },
   {
     name: 'Female Wellness',
-    desc: 'Hormonal balance, iron & skin radiance',
+    desc: '33% DV iron boost & daily vitality for women',
     promoTitle: 'Crafted For Women’s Balance',
-    promoImg: 'https://wellwithlife.com/cdn/shop/files/femwell-sea-buckthorn-juice-for-women.webp'
+    promoImg: '/images/offroot-benefits-hero.png'
   }
 ];
 
 export const TRUST_STRIP_ITEMS = [
-  { title: '1 Million+ Users', desc: 'Trusted across 15+ nations', icon: 'globe' },
-  { title: 'Potent Superfoods', desc: '190+ bioactive nutrients', icon: 'sparkles' },
-  { title: 'Valleys of Ladakh', desc: 'Wild-harvested above 12,000 ft', icon: 'mountain' },
-  { title: 'Ethical & Transparent', desc: 'Direct farmer partnerships', icon: 'heart' },
-  { title: 'Lab Certified Purity', desc: 'IIT Jammu & NABL tested', icon: 'shield' }
+  { title: '33% DV Iron', desc: 'Boosts hemoglobin & oxygen flow', icon: 'globe' },
+  { title: 'Betalain Rich', desc: 'Potent desert antioxidants', icon: 'sparkles' },
+  { title: 'Wild Harvested', desc: 'Sourced from Gujarat & Rajasthan', icon: 'mountain' },
+  { title: 'Zero Added Sugar', desc: 'Diabetic & keto diet friendly', icon: 'heart' },
+  { title: 'Lab Certified Purity', desc: '100% real cold-pressed fruit pulp', icon: 'shield' }
 ];
 
 export const VIDEO_GRID_CARDS = [
   {
-    tag: '500ml Concentrate',
-    title: 'Cold-Pressed Desert Botanical',
-    desc: 'Rich in iron, calcium & antioxidants — sealed in hermetic 500ml amber-rimmed glass for daily ritual.',
-    image: '/images/cardinal-bottle.jpg'
+    tag: 'Hemoglobin Booster',
+    title: 'Fuel Your Blood. Defend Your Body.',
+    desc: 'Bioavailable plant-based iron and desert antioxidants to restore natural daily energy levels.',
+    image: '/images/offroot-benefits-hero.png'
   },
   {
     tag: '4-Stage Extraction',
     title: 'Pure Physical Micro-Filtration',
-    desc: 'Hand-picked fruit → cold-pressed micro-filter → vacuum nutrient reduction → gold-cap glass bottling.',
-    image: '/images/cardinal-anatomy.jpg'
+    desc: 'Hand-picked fruit → cold-pressed micro-filter → vacuum nutrient reduction → gold-cap 500ml glass.',
+    image: '/images/cardinal-anatomy.jpeg'
   },
   {
-    tag: 'Zero Added Sugar',
-    title: 'Real Fruit, Real Golden Oil',
-    desc: 'Every bottle preserves natural phytonutrients — zero synthetic thickeners, colors, or sweeteners.',
-    image: 'https://wellwithlife.com/cdn/shop/files/showing-the-sea-buckthorn-juice-quality.jpg'
+    tag: 'Ready in 30 Seconds',
+    title: 'Your New Morning Ritual',
+    desc: 'Pour 30 ml concentrate, add 150 ml chilled water, squeeze fresh lemon & mint, and sip.',
+    image: '/images/offroot-morning-ritual.png'
   }
 ];
 
 export const ROOT_TO_FRUIT_LEFT = [
   {
-    part: 'Leaf',
-    title: 'Polyphenol-Rich Leaves',
-    desc: 'Packed with quercetin, catechins, and natural flavonoids for daily metabolic defense.'
+    part: '01 Harvest',
+    title: 'Wild Desert Prickly Pear',
+    desc: 'Hand-picked organic Opuntia fruit from arid Gujarat and Rajasthan harvests.'
   },
   {
-    part: 'Pulp',
-    title: 'Cold-Pressed Whole Pulp',
-    desc: 'Rich in Vitamin C, carotenoids, and tart fruit bioactives — 30 glasses in every 300ml bottle.'
+    part: '02 Pulp Matrix',
+    title: 'Cold-Pressed & Micro-Filtered',
+    desc: 'Pure physical separation preserves betalain pigments, iron, and calcium.'
   },
   {
-    part: 'Dry Berry Powder',
-    title: 'Micronized Berry Fiber',
-    desc: 'Prebiotic dietary fiber and antioxidants that gently nourish gut flora.'
+    part: '03 Concentration',
+    title: 'Low-Temp Vacuum Reduction',
+    desc: 'Nutrient-dense reduction locks in bioactives without heat damage or sugar.'
   }
 ];
 
 export const ROOT_TO_FRUIT_RIGHT = [
   {
-    part: 'Oil Extract',
-    title: 'Virgin Berry & Seed Oil',
-    desc: 'Concentrated rare Omega-7 (palmitoleic acid) for radiant skin and joint lubrication.'
+    part: 'Iron & Oxygen',
+    title: '33% DV Plant Iron',
+    desc: 'Supports hemoglobin levels, cellular oxygenation, and sustained energy.'
   },
   {
-    part: 'Dry Berry',
-    title: 'Sun-Cured Ladakh Berries',
-    desc: 'Handpicked at peak autumn ripeness across high-altitude Nubra & Leh valleys.'
+    part: 'Zero Sugar',
+    title: '48 Kcal / 100g Clean Formula',
+    desc: '0g added sugar and 0g fat — diabetic-friendly and keto-friendly daily tonic.'
   },
   {
-    part: 'Seed Powder',
-    title: 'Crushed Seed Bio-Nutrients',
-    desc: 'Source of Omega-3/6 lipids and natural sterols visible as healthy dark berry particles.'
+    part: '04 Bottling',
+    title: 'Hermetic 500ml Glass Vessel',
+    desc: 'Sealed with a gold cap for 16+ crisp daily servings at home.'
   }
 ];
 
 export const CAREFULLY_SOURCED_BADGES = [
-  { title: 'Rich in Bioactive Compounds', sub: '190+ phytonutrients' },
-  { title: 'Fueled by Superfoods', sub: 'Wild Ladakh origin' },
-  { title: 'Pure Berry Oil Extracts', sub: 'Retained virgin lipid ring' },
-  { title: 'No Added Sugar or Fillers', sub: '99.8% pure berry pulp' },
-  { title: 'Omega Fatty Acids', sub: 'Omega 3, 6, 7 & 9' }
+  { title: 'Boosts Hemoglobin', sub: '33% DV Iron' },
+  { title: 'Bone & Muscle Support', sub: '22% DV Calcium' },
+  { title: 'Zero Added Sugar', sub: '0g sugar / 48 kcal' },
+  { title: 'Betalain Antioxidants', sub: 'Natural immunity' },
+  { title: '100% Real Fruit Pulp', sub: 'Cold-pressed 500ml' }
 ];
 
 export const PROMO_SLIDES = [
   {
-    badge: '4-STAGE COLD-PRESS EXTRACTION',
-    title: 'Nutrient-Dense Reduction Sealed in 500ml Glass',
+    badge: 'DRINK YOUR IRON',
+    title: '30 ml Concentrate + Chilled Water. Your Daily Ritual.',
     subtitle: 'Up to 27% OFF on Multi-Bottle Packs + Free Pan-India Delivery + Free Gifts up to ₹1,180',
     cta: 'Shop Value Packs',
-    image: '/images/cardinal-anatomy.jpg'
+    image: '/images/offroot-drink-iron.png'
   },
   {
-    badge: 'HEMOGLOBIN & IMMUNITY BOOSTER',
-    title: 'Rich in Iron, Calcium & Bioactive Antioxidants',
+    badge: 'NUTRITIONAL POWERHOUSE',
+    title: '33% DV Iron • 22% DV Calcium • 0g Sugar',
     subtitle: 'Cold-pressed without added sugar or synthetic colors. Use WELLCOME5 for an extra 5% OFF.',
     cta: 'Explore Collection',
-    image: '/images/cardinal-bottle.jpg'
+    image: '/images/offroot-nutrition-powerhouse.jpeg'
   }
 ];
 
@@ -143,63 +143,63 @@ export const REEL_STORIES = [
   {
     id: 1,
     customer: 'Rhea S., Mumbai',
-    caption: 'My 8 AM glowing skin glass — 10ml in lukewarm water',
+    caption: 'My 30-second morning ritual — 30 ml with lemon & mint',
     metric: '2-Month Pack',
-    thumb: 'https://wellwithlife.com/cdn/shop/files/women-drinking-sea-buckthorn-juice.webp',
-    quote: 'Within 4 weeks my dullness faded and afternoon energy crashes vanished.'
+    thumb: '/images/offroot-morning-ritual.png',
+    quote: 'Super refreshing with chilled sparkling water and a pinch of rock salt.'
   },
   {
     id: 2,
     customer: 'Karan M., Delhi',
-    caption: 'Why the floating golden oil layer proves it is unrefined',
+    caption: 'Why I switched to drinking plant iron daily',
     metric: 'Starter Pack',
-    thumb: 'https://wellwithlife.com/cdn/shop/files/showing-the-sea-buckthorn-juice-quality.jpg',
-    quote: 'You literally see the natural Omega-7 berry oil swirl when you shake the bottle.'
+    thumb: '/images/offroot-drink-iron.png',
+    quote: 'Afternoon fatigue dropped within three weeks and zero sugar spike.'
   },
   {
     id: 3,
     customer: 'Dr. Shalini V., Pune',
-    caption: '190+ bioactives & ORAC antioxidant comparison',
+    caption: '6 reasons cold-pressed desert pulp stands apart',
     metric: '1-Month Pack',
-    thumb: 'https://wellwithlife.com/cdn/shop/files/showing-the-health-benefits-of-drinking-sea-buckthorn-juice-pulp.jpg',
-    quote: 'One of the few Indian wellness brands sharing full IIT Jammu assay data openly.'
+    thumb: '/images/offroot-why-choose.jpeg',
+    quote: 'Clean ingredient list with full nutrition transparency on the bottle.'
   },
   {
     id: 4,
     customer: 'Aditya K., Bengaluru',
-    caption: 'Pairing Sea Buckthorn Pulp + Omega-7 Capsules',
+    caption: 'Cardinal 500ml glass reserve for daily immunity',
     metric: 'Bundle User',
-    thumb: 'https://wellwithlife.com/cdn/shop/files/omega-7-sea-buckthorn-oil-capsules.webp',
-    quote: 'Great for winter skin dryness and joint stiffness after running.'
+    thumb: '/images/cardinal-bottle.jpeg',
+    quote: 'Sturdy glass bottle and vibrant natural betalain color.'
   },
   {
     id: 5,
     customer: 'Meenakshi R., Jaipur',
-    caption: 'From Ladakh valleys to our family breakfast table',
+    caption: 'Boosts hemoglobin & oxygen flow naturally',
     metric: 'Power Deal 6x',
-    thumb: 'https://wellwithlife.com/cdn/shop/files/sea-buckthorn-pulp-concentrate.webp',
-    quote: 'Zero added sugar means even my parents can take it comfortably every morning.'
+    thumb: '/images/offroot-benefits-hero.png',
+    quote: 'Zero added sugar means everyone in our family can take it comfortably.'
   }
 ];
 
 export const CATEGORY_CARDS = [
   {
     title: 'Super Supplements',
-    desc: 'High-potency Omega-7 capsules & immunity chewables',
+    desc: 'High-potency Cardinal reserves & daily immunity packs',
     category: 'Super Supplements',
-    image: 'https://wellwithlife.com/cdn/shop/files/omega-7-sea-buckthorn-oil-capsules.webp'
+    image: '/images/cardinal-bottle.jpeg'
   },
   {
     title: 'Super Nutrition',
-    desc: 'Cold-pressed botanical concentrates & functional daily blends',
+    desc: 'Cold-pressed desert botanical concentrates & daily blends',
     category: 'Super Nutrition',
-    image: '/images/cardinal-bottle.jpg'
+    image: '/images/offroot-bottle-front.jpeg'
   },
   {
     title: 'Super Self-Care',
-    desc: 'Targeted daily rituals for skin radiance & women’s wellness',
+    desc: 'Targeted daily rituals for hemoglobin, skin & vitality',
     category: 'Super Self-Care',
-    image: 'https://wellwithlife.com/cdn/shop/files/femwell-sea-buckthorn-juice-for-women.webp'
+    image: '/images/offroot-benefits-hero.png'
   }
 ];
 

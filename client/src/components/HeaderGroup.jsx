@@ -87,7 +87,8 @@ export default function HeaderGroup({ allProducts = [] }) {
           </div>
 
           {/* Centered Logo */}
-          <Link to="/" className="brand-wordmark" aria-label="WellWith Home">
+          <Link to="/" className="brand-wordmark" aria-label="Home">
+            <img src="/images/offroot-logo.jpg" alt="Brand Logo" className="brand-logo-img" />
             <span>wellwith</span>
             <sup>™</sup>
           </Link>
@@ -240,7 +241,10 @@ export default function HeaderGroup({ allProducts = [] }) {
         <div className="mobile-nav-drawer" onClick={() => setMobileMenuOpen(false)}>
           <div className="mobile-nav-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Mobile Navigation">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14, borderBottom: '1px solid var(--border-tan)' }}>
-              <span className="brand-wordmark" style={{ fontSize: 26 }}>wellwith<sup>™</sup></span>
+              <span className="brand-wordmark" style={{ fontSize: 24 }}>
+                <img src="/images/offroot-logo.jpg" alt="Brand Logo" className="brand-logo-img" style={{ height: 28 }} />
+                <span>wellwith</span><sup>™</sup>
+              </span>
               <button
                 type="button"
                 aria-label="Close Menu"

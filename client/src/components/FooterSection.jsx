@@ -85,8 +85,13 @@ export default function FooterSection() {
           <div className="footer-grid">
             {/* Brand + Newsletter */}
             <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 700, color: '#fff', marginBottom: 10 }}>
-                wellwith<sup style={{ color: 'var(--orange-primary)', fontSize: 12 }}>™</sup>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: '#fff', marginBottom: 10 }}>
+                <img
+                  src="/images/offroot-logo.jpg"
+                  alt="Brand Logo"
+                  style={{ height: 38, width: 38, objectFit: 'contain', background: '#fff', borderRadius: 8, padding: 3 }}
+                />
+                <span>wellwith<sup style={{ color: 'var(--orange-primary)', fontSize: 12 }}>™</sup></span>
               </div>
               <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)', marginTop: 0 }}>
                 Harnessing the wild potency of Ladakh Sea Buckthorn to craft honest, lab-tested daily wellness nutrition.

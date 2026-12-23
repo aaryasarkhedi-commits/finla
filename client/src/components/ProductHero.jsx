@@ -406,29 +406,27 @@ export default function ProductHero({
             </div>
           </div>
 
-          {/* 300ML = 30 GLASSES & Black Residue Info Cards */}
+          {/* 500ML = 16+ SERVINGS & Back Label Info Cards */}
           <div className="info-mini-grid">
             <div className="info-mini-card">
               <img
-                src="https://cdn.shopify.com/s/files/1/0685/0681/2616/files/Juice.webp"
-                alt="300ML equals 30 glasses"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                src="/images/offroot-morning-ritual.png"
+                alt="30ml serving morning ritual"
               />
               <div>
                 <div style={{ fontWeight: 700, fontSize: 13 }}>{product.servings_note}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-                  Just 10 ml concentrated pulp in 1 glass of water daily
+                  Pour 30 ml concentrate in 150 ml chilled water daily
                 </div>
               </div>
             </div>
             <div className="info-mini-card">
               <img
-                src="https://cdn.shopify.com/s/files/1/0685/0681/2616/files/Black_Particle.webp"
-                alt="Natural Black Berry Residue"
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                src="/images/offroot-bottle-back.png"
+                alt="Natural fruit pulp nutrition facts"
               />
               <div>
-                <div style={{ fontWeight: 700, fontSize: 13 }}>Natural Black Residue</div>
+                <div style={{ fontWeight: 700, fontSize: 13 }}>Pure Unrefined Pulp</div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                   {product.residue_note}
                 </div>
