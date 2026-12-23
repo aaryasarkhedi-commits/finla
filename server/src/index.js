@@ -11,6 +11,7 @@ import { createOrdersRouter } from './routes/orders.js';
 import { createReviewsRouter } from './routes/reviews.js';
 import { createContentRouter } from './routes/content.js';
 import { createAdminRouter } from './routes/admin.js';
+import { createInquiriesRouter } from './routes/inquiries.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -32,6 +33,7 @@ export function createApp(dbPath) {
   app.use('/api/reviews', createReviewsRouter(db));
   app.use('/api/content', createContentRouter(db));
   app.use('/api/admin', createAdminRouter(db));
+  app.use('/api/inquiries', createInquiriesRouter(db));
 
   // Serve built React frontend if present (local/VPS mode; Vercel CDN serves client/dist)
   const clientDistDir = path.join(__dirname, '..', '..', 'client', 'dist');

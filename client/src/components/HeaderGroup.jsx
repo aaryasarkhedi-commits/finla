@@ -3,20 +3,17 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
   Search,
-  ShoppingBag,
-  PackageCheck,
-  LayoutDashboard,
+  MessageSquareText,
+  Send,
   X,
   ArrowRight,
   Menu
 } from 'lucide-react';
-import { useCart } from '../context/CartContext.jsx';
 import { CONCERN_CATEGORIES } from '../data/storefrontData.js';
-import { apiFetch, formatINR } from '../api/client.js';
+import { apiFetch } from '../api/client.js';
 import SafeImage from './SafeImage.jsx';
 
 export default function HeaderGroup({ allProducts = [] }) {
-  const { cart, setDrawerOpen, addItem } = useCart();
   const navigate = useNavigate();
 
   const [megaOpen, setMegaOpen] = useState(false);
@@ -50,15 +47,7 @@ export default function HeaderGroup({ allProducts = [] }) {
 
   return (
     <>
-      {/* 1. Top Black Friday Promo Strip */}
-      <div className="promo-strip">
-        <span className="promo-strip-badge">Black Friday Sale</span>
-        <span>UP TO 40% OFF + FREE GIFTS UP TO ₹1,180 ON WELLNESS PACKS</span>
-        <span style={{ opacity: 0.7 }}>|</span>
-        <span>Use Code: <strong>WELLCOME5</strong></span>
-      </div>
-
-      {/* 2. Sticky Header */}
+      {/* Sticky Header */}
       <header className="site-header" onMouseLeave={() => setMegaOpen(false)}>
         <div className="container header-inner">
           {/* Left Navigation */}
@@ -80,9 +69,10 @@ export default function HeaderGroup({ allProducts = [] }) {
               >
                 Shop By Concern <ChevronDown size={15} />
               </button>
-              <Link to="/collections">Collections</Link>
+              <Link to="/collections">Catalog</Link>
               <a href="/#our-story">Our Story</a>
               <a href="/#monks-journal">Blogs</a>
+              <a href="/#inquiry-section">Inquiry</a>
             </nav>
           </div>
 
@@ -95,10 +85,6 @@ export default function HeaderGroup({ allProducts = [] }) {
 
           {/* Right Utility Actions */}
           <div className="header-actions">
-            <Link to="/track-order" className="icon-btn header-utility-mobile-hide" title="Track Order">
-              <PackageCheck size={17} />
-              <span className="hide-mobile">Track Order</span>
-            </Link>
             <button
               type="button"
               className="icon-btn"
@@ -107,20 +93,18 @@ export default function HeaderGroup({ allProducts = [] }) {
             >
               <Search size={17} />
             </button>
-            <Link to="/admin" className="icon-btn header-utility-mobile-hide" title="Admin Dashboard">
-              <LayoutDashboard size={17} />
-              <span className="hide-mobile">Admin</span>
+            <Link to="/inquiries" className="icon-btn header-utility-mobile-hide" title="View Inquiries">
+              <MessageSquareText size={17} />
+              <span className="hide-mobile">Inquiries</span>
             </Link>
-            <button
-              type="button"
+            <a
+              href="/#inquiry-section"
               className="cart-btn"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open Shopping Cart"
+              aria-label="Send Inquiry"
             >
-              <ShoppingBag size={16} />
-              <span className="cart-label-text">Cart</span>
-              <span className="cart-count-pill">{cart.summary.itemCount}</span>
-            </button>
+              <Send size={15} />
+              <span className="cart-label-text">Inquire</span>
+            </a>
           </div>
         </div>
 
@@ -162,39 +146,34 @@ export default function HeaderGroup({ allProducts = [] }) {
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 12 }}>
-                  {(concernProducts.length > 0 ? concernProducts : allProducts.slice(0, 4)).slice(0, 4).map((prod) => {
-                    const firstVar = prod.variants?.[0];
-                    return (
-                      <Link
-                        key={prod.id}
-                        to={prod.slug === 'wellwith-sea-buckthorn-juice-300ml' ? '/' : `/collections?product=${prod.slug}`}
-                        onClick={() => setMegaOpen(false)}
-                        style={{
-                          display: 'flex',
-                          gap: 10,
-                          alignItems: 'center',
-                          padding: 8,
-                          borderRadius: 10,
-                          border: '1px solid var(--border-tan)',
-                          background: 'var(--bg-ivory)'
-                        }}
-                      >
-                        <div style={{ width: 52, height: 52, borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
-                          <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
+                  {(concernProducts.length > 0 ? concernProducts : allProducts.slice(0, 4)).slice(0, 4).map((prod) => (
+                    <Link
+                      key={prod.id}
+                      to={prod.slug === 'wellwith-sea-buckthorn-juice-300ml' ? '/' : `/collections?product=${prod.slug}`}
+                      onClick={() => setMegaOpen(false)}
+                      style={{
+                        display: 'flex',
+                        gap: 10,
+                        alignItems: 'center',
+                        padding: 8,
+                        borderRadius: 10,
+                        border: '1px solid var(--border-tan)',
+                        background: 'var(--bg-ivory)'
+                      }}
+                    >
+                      <div style={{ width: 52, height: 52, borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
+                        <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
+                      </div>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          {prod.short_title}
                         </div>
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: 13, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                            {prod.short_title}
-                          </div>
-                          {firstVar && (
-                            <div style={{ fontSize: 12, color: 'var(--orange-primary)', fontWeight: 700 }}>
-                              {formatINR(firstVar.price)}
-                            </div>
-                          )}
+                        <div style={{ fontSize: 12, color: 'var(--olive-dark)', fontWeight: 600 }}>
+                          {prod.category}
                         </div>
-                      </Link>
-                    );
-                  })}
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
 
@@ -256,17 +235,17 @@ export default function HeaderGroup({ allProducts = [] }) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 16 }}>
-              <Link to="/" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Home / Product</Link>
-              <Link to="/collections" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>All Collections</Link>
+              <Link to="/" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Home / Product Showcase</Link>
+              <Link to="/collections" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Product Catalog</Link>
               <a href="/#our-story" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Our Story</a>
-              <a href="/#monks-journal" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Blogs (Monk&apos;s Journal)</a>
-              <Link to="/track-order" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Track Order</Link>
-              <Link to="/admin" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Admin Dashboard</Link>
+              <a href="/#monks-journal" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Blogs (Journal)</a>
+              <a href="/#inquiry-section" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Send Inquiry</a>
+              <Link to="/inquiries" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>View All Inquiries</Link>
             </div>
 
             <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border-tan)' }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--orange-primary)', textTransform: 'uppercase', marginBottom: 8 }}>
-                Shop By Concern
+                Explore By Concern
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {CONCERN_CATEGORIES.map((cat) => (
@@ -310,7 +289,7 @@ export default function HeaderGroup({ allProducts = [] }) {
                 background: '#fff'
               }}
             >
-              <strong style={{ fontFamily: 'var(--font-display)', fontSize: 16 }}>SEARCH WELLWITH</strong>
+              <strong style={{ fontFamily: 'var(--font-display)', fontSize: 16 }}>SEARCH PRODUCTS</strong>
               <button
                 type="button"
                 aria-label="Close Search"
@@ -342,7 +321,7 @@ export default function HeaderGroup({ allProducts = [] }) {
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="SEARCH FOR Sea Buckthorn, Omega 7, Skin Care..."
+                  placeholder="SEARCH FOR Prickly Pear, Cardinal, Skin Care..."
                   style={{
                     width: '100%',
                     padding: '12px 14px 12px 42px',
@@ -362,60 +341,42 @@ export default function HeaderGroup({ allProducts = [] }) {
                 <p style={{ color: 'var(--text-muted)' }}>No matching products found.</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {searchResults.map((prod) => {
-                    const firstVar = prod.variants?.[0];
-                    return (
-                      <div
-                        key={prod.id}
-                        style={{
-                          display: 'flex',
-                          gap: 12,
-                          padding: 12,
-                          background: '#fff',
-                          borderRadius: 12,
-                          border: '1px solid var(--border-tan)',
-                          alignItems: 'center'
-                        }}
-                      >
-                        <div style={{ width: 64, height: 64, borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
-                          <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
-                        </div>
-                        <div style={{ flex: 1, minWidth: 0 }}>
-                          <Link
-                            to={prod.slug === 'wellwith-sea-buckthorn-juice-300ml' ? '/' : `/collections?product=${prod.slug}`}
-                            onClick={() => setSearchOpen(false)}
-                            style={{ fontWeight: 600, fontSize: 14, display: 'block' }}
-                          >
-                            {prod.short_title}
-                          </Link>
-                          <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{prod.category}</div>
-                          {firstVar && (
-                            <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
-                              <strong style={{ color: 'var(--orange-primary)', fontSize: 14 }}>
-                                {formatINR(firstVar.price)}
-                              </strong>
-                              <span style={{ fontSize: 12, textDecoration: 'line-through', color: 'var(--text-muted)' }}>
-                                {formatINR(firstVar.mrp)}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                        {firstVar && (
-                          <button
-                            type="button"
-                            className="btn-orange"
-                            style={{ padding: '8px 12px', fontSize: 12 }}
-                            onClick={() => {
-                              addItem(prod.id, firstVar.id, 1, true);
-                              setSearchOpen(false);
-                            }}
-                          >
-                            Add
-                          </button>
-                        )}
+                  {searchResults.map((prod) => (
+                    <div
+                      key={prod.id}
+                      style={{
+                        display: 'flex',
+                        gap: 12,
+                        padding: 12,
+                        background: '#fff',
+                        borderRadius: 12,
+                        border: '1px solid var(--border-tan)',
+                        alignItems: 'center'
+                      }}
+                    >
+                      <div style={{ width: 64, height: 64, borderRadius: 8, overflow: 'hidden', flexShrink: 0 }}>
+                        <SafeImage src={prod.images?.[0]} alt={prod.short_title} />
                       </div>
-                    );
-                  })}
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <Link
+                          to={prod.slug === 'wellwith-sea-buckthorn-juice-300ml' ? '/' : `/collections?product=${prod.slug}`}
+                          onClick={() => setSearchOpen(false)}
+                          style={{ fontWeight: 600, fontSize: 14, display: 'block' }}
+                        >
+                          {prod.short_title}
+                        </Link>
+                        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{prod.category}</div>
+                      </div>
+                      <a
+                        href="/#inquiry-section"
+                        className="btn-orange"
+                        style={{ padding: '8px 12px', fontSize: 12 }}
+                        onClick={() => setSearchOpen(false)}
+                      >
+                        Inquire
+                      </a>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

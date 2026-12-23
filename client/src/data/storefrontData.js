@@ -126,15 +126,15 @@ export const PROMO_SLIDES = [
   {
     badge: 'DRINK YOUR IRON',
     title: '30 ml Concentrate + Chilled Water. Your Daily Ritual.',
-    subtitle: 'Up to 27% OFF on Multi-Bottle Packs + Free Pan-India Delivery + Free Gifts up to ₹1,180',
-    cta: 'Shop Value Packs',
+    subtitle: 'Wild-harvested desert botanicals crafted with zero added sugar. Available for wholesale & direct inquiries.',
+    cta: 'Explore Range',
     image: '/images/offroot-drink-iron.png'
   },
   {
     badge: 'NUTRITIONAL POWERHOUSE',
     title: '33% DV Iron • 22% DV Calcium • 0g Sugar',
-    subtitle: 'Cold-pressed without added sugar or synthetic colors. Use WELLCOME5 for an extra 5% OFF.',
-    cta: 'Explore Collection',
+    subtitle: 'Cold-pressed without added sugar or synthetic colors. Contact us for nutrition specs & bulk availability.',
+    cta: 'Send Inquiry',
     image: '/images/offroot-nutrition-powerhouse.jpeg'
   }
 ];
@@ -144,7 +144,7 @@ export const REEL_STORIES = [
     id: 1,
     customer: 'Rhea S., Mumbai',
     caption: 'My 30-second morning ritual — 30 ml with lemon & mint',
-    metric: '2-Month Pack',
+    metric: '500ml Bottle',
     thumb: '/images/offroot-morning-ritual.png',
     quote: 'Super refreshing with chilled sparkling water and a pinch of rock salt.'
   },
@@ -152,7 +152,7 @@ export const REEL_STORIES = [
     id: 2,
     customer: 'Karan M., Delhi',
     caption: 'Why I switched to drinking plant iron daily',
-    metric: 'Starter Pack',
+    metric: 'Daily Ritual',
     thumb: '/images/offroot-drink-iron.png',
     quote: 'Afternoon fatigue dropped within three weeks and zero sugar spike.'
   },
@@ -160,7 +160,7 @@ export const REEL_STORIES = [
     id: 3,
     customer: 'Dr. Shalini V., Pune',
     caption: '6 reasons cold-pressed desert pulp stands apart',
-    metric: '1-Month Pack',
+    metric: 'Lab Tested',
     thumb: '/images/offroot-why-choose.jpeg',
     quote: 'Clean ingredient list with full nutrition transparency on the bottle.'
   },
@@ -168,7 +168,7 @@ export const REEL_STORIES = [
     id: 4,
     customer: 'Aditya K., Bengaluru',
     caption: 'Cardinal 500ml glass reserve for daily immunity',
-    metric: 'Bundle User',
+    metric: 'Glass Reserve',
     thumb: '/images/cardinal-bottle.jpeg',
     quote: 'Sturdy glass bottle and vibrant natural betalain color.'
   },
@@ -176,7 +176,7 @@ export const REEL_STORIES = [
     id: 5,
     customer: 'Meenakshi R., Jaipur',
     caption: 'Boosts hemoglobin & oxygen flow naturally',
-    metric: 'Power Deal 6x',
+    metric: 'Family Routine',
     thumb: '/images/offroot-benefits-hero.png',
     quote: 'Zero added sugar means everyone in our family can take it comfortably.'
   }

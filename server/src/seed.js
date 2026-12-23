@@ -64,6 +64,11 @@ export function seedIfEmpty(db) {
       db.prepare("UPDATE blogs SET image_url = ? WHERE slug = ?").run('/images/offroot-why-choose.jpeg', 'omega-7-for-skin-and-gut-mucosal-health');
       db.prepare("UPDATE blogs SET image_url = ? WHERE slug = ?").run('/images/cardinal-anatomy.jpeg', 'understanding-black-residue-and-oil-layer-in-pure-pulp');
     }
+    // Ensure existing DB also seeds sample inquiries if none exist yet
+    const inqCount = db.prepare('SELECT COUNT(*) AS cnt FROM inquiries').get();
+    if (inqCount.cnt === 0) {
+      seedSampleInquiries(db);
+    }
     return;
   }
 
@@ -571,5 +576,44 @@ export function seedIfEmpty(db) {
       }
     ]),
     '2026-12-10 16:45:00'
+  );
+
+  seedSampleInquiries(db);
+}
+
+function seedSampleInquiries(db) {
+  const insertInquiry = db.prepare(`
+    INSERT INTO inquiries (
+      inquiry_number, full_name, email, phone, company_or_city,
+      inquiry_type, product_interest, quantity_estimate, message, status, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  insertInquiry.run(
+    'INQ-2026-1001',
+    'Ritu Deshpande',
+    'ritu.deshpande@example.com',
+    '9820112233',
+    'Mumbai • GreenLeaf Organics',
+    'Wholesale / Retail',
+    'Desert Prickly Pear Concentrate 500ml',
+    '100 bottles / month',
+    'Looking for wholesale pricing and nutrition test reports for our 4 organic retail stores in Mumbai.',
+    'new',
+    '2026-12-22 10:15:00'
+  );
+
+  insertInquiry.run(
+    'INQ-2026-1002',
+    'Dr. Sameer Kulkarni',
+    'sameer.k@example.com',
+    '9845098765',
+    'Pune • Holistic Wellness Clinic',
+    'Product Inquiry',
+    'Cardinal Prickly Pear 500ml',
+    '24 bottles',
+    'Interested in recommending your zero-sugar prickly pear concentrate to iron-deficient patients. Please share batch details.',
+    'contacted',
+    '2026-12-21 15:40:00'
   );
 }

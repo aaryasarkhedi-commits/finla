@@ -28,7 +28,7 @@ export function createContentRouter(db) {
     res.status(201).json({
       subscribed: true,
       email,
-      message: 'Welcome to WellWith! Use code WELLCOME5 for an extra 5% OFF.'
+      message: 'Thank you for subscribing to our wellness journal and product updates!'
     });
   });
 
