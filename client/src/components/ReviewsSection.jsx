@@ -337,7 +337,7 @@ export default function ReviewsSection({ productId = 1 }) {
               <textarea
                 required
                 rows={4}
-                placeholder="Share your experience with WellWith Sea Buckthorn Juice *"
+                placeholder="Share your experience with OFF ROOT Desert Prickly Pear Concentrate *"
                 value={form.body}
                 onChange={(e) => setForm((f) => ({ ...f, body: e.target.value }))}
                 style={inputStyle}

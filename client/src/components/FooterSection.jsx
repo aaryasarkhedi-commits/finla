@@ -20,7 +20,7 @@ export default function FooterSection() {
       });
       setSubMsg(res.message);
       setEmail('');
-      showToast('Subscribed to WellWith updates!');
+      showToast('Subscribed to OFF ROOT updates!');
     } catch (err) {
       setSubMsg(err.message);
     } finally {
@@ -62,7 +62,7 @@ export default function FooterSection() {
             </div>
             <div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Email Support</div>
-              <strong style={{ fontSize: 15 }}>care@wellwithlife.com</strong>
+              <strong style={{ fontSize: 15 }}>care@offroot.in</strong>
             </div>
           </div>
 
@@ -84,19 +84,19 @@ export default function FooterSection() {
           <div className="footer-grid">
             {/* Brand + Newsletter */}
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontSize: 26, fontWeight: 700, color: '#fff', marginBottom: 10 }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 700, color: '#fff', marginBottom: 10 }}>
                 <img
                   src="/images/offroot-logo.jpg"
-                  alt="Brand Logo"
+                  alt="OFF ROOT Logo"
                   style={{ height: 38, width: 38, objectFit: 'contain', background: '#fff', borderRadius: 8, padding: 3 }}
                 />
-                <span>wellwith<sup style={{ color: 'var(--orange-primary)', fontSize: 12 }}>™</sup></span>
+                <span>OFF ROOT<sup style={{ color: 'var(--orange-primary)', fontSize: 12 }}>™</sup></span>
               </div>
               <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)', marginTop: 0 }}>
                 Cold-pressed desert botanicals crafted for honest, lab-tested daily wellness nutrition.
               </p>
               <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.68)', marginBottom: 16 }}>
-                WELLWITH INDIA PVT. LTD. • CIN: U10799DL2021PTC383163
+                OFF ROOT WELLNESS PVT. LTD. • Take the long way home.
               </div>
 
               <form onSubmit={handleSubscribe} style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -147,8 +147,8 @@ export default function FooterSection() {
               <h4 style={{ fontSize: 15, marginBottom: 14, color: '#fff' }}>Inquiries &amp; Support</h4>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 9, fontSize: 13, opacity: 0.85 }}>
                 <li><a href="/#inquiry-section">Bulk &amp; Wholesale Inquiry</a></li>
-                <li><Link to="/inquiries">View All Inquiries</Link></li>
-                <li><a href="mailto:care@wellwithlife.com">Contact Team</a></li>
+                <li><a href="/#inquiry-section">Request Lab Reports</a></li>
+                <li><a href="mailto:care@offroot.in">Contact Team</a></li>
                 <li><a href="#top">Terms &amp; Privacy Policy</a></li>
               </ul>
             </div>
@@ -181,7 +181,7 @@ export default function FooterSection() {
               Direct Inquiry &amp; Wholesale Showcase Portal
             </div>
             <div style={{ fontSize: 12, opacity: 0.72 }}>
-              © 2026 WellWith India Pvt. Ltd. All rights reserved.
+              © 2026 OFF ROOT Wellness. All rights reserved.
             </div>
           </div>
         </div>

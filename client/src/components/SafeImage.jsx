@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function SafeImage({ src, alt, className = '', style = {}, fallbackText = 'WellWith' }) {
+export default function SafeImage({ src, alt, className = '', style = {}, fallbackText = 'OFF ROOT' }) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {

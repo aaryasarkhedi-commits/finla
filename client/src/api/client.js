@@ -1,12 +1,25 @@
-const SESSION_KEY = 'wellwith_session_id';
+const SESSION_KEY = 'offroot_session_id';
+const PORTAL_TOKEN_KEY = 'offroot_portal_token';
 
 export function getSessionId() {
   let id = localStorage.getItem(SESSION_KEY);
   if (!id) {
-    id = 'ww-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    id = 'or-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
     localStorage.setItem(SESSION_KEY, id);
   }
   return id;
+}
+
+export function getPortalToken() {
+  return sessionStorage.getItem(PORTAL_TOKEN_KEY) || '';
+}
+
+export function setPortalToken(token) {
+  sessionStorage.setItem(PORTAL_TOKEN_KEY, token);
+}
+
+export function clearPortalToken() {
+  sessionStorage.removeItem(PORTAL_TOKEN_KEY);
 }
 
 export async function apiFetch(url, options = {}) {
@@ -21,9 +34,22 @@ export async function apiFetch(url, options = {}) {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
+    const err = new Error(data.error || `Request failed (${res.status})`);
+    err.status = res.status;
+    throw err;
   }
   return data;
+}
+
+export async function portalFetch(url, options = {}) {
+  const token = getPortalToken();
+  return apiFetch(url, {
+    ...options,
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(options.headers || {})
+    }
+  });
 }
 
 export function formatINR(amount) {

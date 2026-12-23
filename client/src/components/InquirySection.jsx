@@ -20,7 +20,7 @@ export default function InquirySection({ products = [], preselectedProduct = '' 
     phone: '',
     companyOrCity: '',
     inquiryType: 'Product Inquiry',
-    productInterest: preselectedProduct || products[0]?.short_title || 'Desert Prickly Pear Concentrate 500ml',
+    productInterest: preselectedProduct || products[0]?.short_title || 'OFF ROOT Desert Prickly Pear 500ml',
     quantityEstimate: '',
     message: ''
   });
@@ -49,7 +49,7 @@ export default function InquirySection({ products = [], preselectedProduct = '' 
         phone: '',
         companyOrCity: '',
         inquiryType: 'Product Inquiry',
-        productInterest: preselectedProduct || products[0]?.short_title || 'Desert Prickly Pear Concentrate 500ml',
+        productInterest: preselectedProduct || products[0]?.short_title || 'OFF ROOT Desert Prickly Pear 500ml',
         quantityEstimate: '',
         message: ''
       });

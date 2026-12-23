@@ -14,57 +14,16 @@ export function seedIfEmpty(db) {
 
   const existing = db.prepare('SELECT COUNT(*) AS count FROM products').get();
   if (existing.count > 0) {
-    // Sync any existing database from legacy external URLs to local /images/* assets
-    const hasLegacy = db
-      .prepare("SELECT COUNT(*) AS cnt FROM products WHERE images LIKE '%wellwithlife.com%' OR images LIKE '%.jpg%'")
+    // Migrate existing DB product brand/titles to OFF ROOT if legacy WellWith rows exist
+    const hasWellWith = db
+      .prepare("SELECT COUNT(*) AS cnt FROM products WHERE brand = 'WellWith'")
       .get();
-    if (hasLegacy.cnt > 0) {
-      db.prepare('UPDATE products SET images = ?, supplement_chart_url = ? WHERE slug = ?').run(
-        JSON.stringify(flagshipGallery),
-        '/images/offroot-nutrition-chart.png',
-        'wellwith-sea-buckthorn-juice-300ml'
-      );
-      db.prepare('UPDATE products SET images = ?, supplement_chart_url = ? WHERE slug = ?').run(
-        JSON.stringify(['/images/offroot-bottle-back.png']),
-        '/images/offroot-nutrition-chart.png',
-        'diawell-sea-buckthorn-juice'
-      );
-      db.prepare('UPDATE products SET images = ? WHERE slug = ?').run(
-        JSON.stringify(['/images/cardinal-bottle.jpeg']),
-        'omega-7-sea-buckthorn-oil-capsules'
-      );
-      db.prepare('UPDATE products SET images = ? WHERE slug = ?').run(
-        JSON.stringify(['/images/offroot-drink-iron.png']),
-        'sea-buckthorn-juice-with-turmeric-300ml'
-      );
-      db.prepare('UPDATE products SET images = ? WHERE slug = ?').run(
-        JSON.stringify(['/images/offroot-benefits-hero.png']),
-        'femwell-sea-buckthorn-juice'
-      );
-      db.prepare('UPDATE products SET images = ? WHERE slug = ?').run(
-        JSON.stringify(['/images/offroot-morning-ritual.png']),
-        'sea-buckthorn-immunity-gummies'
-      );
-
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku = ?').run('/images/offroot-bottle-front.jpeg', '8906203570055');
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku = ?').run('/images/offroot-benefits-hero.png', '8906203570307');
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku = ?').run('/images/offroot-morning-ritual.png', '8906203570057');
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku = ?').run('/images/offroot-drink-iron.png', '8906203570059');
-
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku LIKE ?').run('/images/offroot-bottle-back.png', 'WW-DIA-%');
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku LIKE ?').run('/images/cardinal-bottle.jpeg', 'WW-OMG-%');
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku LIKE ?').run('/images/offroot-drink-iron.png', 'WW-TUR-%');
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku LIKE ?').run('/images/offroot-benefits-hero.png', 'WW-FEM-%');
-      db.prepare('UPDATE product_variants SET image_url = ? WHERE sku LIKE ?').run('/images/offroot-morning-ritual.png', 'WW-GUM-%');
-
-      db.prepare("UPDATE reviews SET media_urls = ? WHERE media_urls LIKE '%wellwithlife.com%'").run(
-        JSON.stringify(['/images/offroot-morning-ritual.png'])
-      );
-      db.prepare("UPDATE blogs SET image_url = ? WHERE slug = ?").run('/images/offroot-drink-iron.png', 'why-ladakh-sea-buckthorn-is-called-the-wonder-berry');
-      db.prepare("UPDATE blogs SET image_url = ? WHERE slug = ?").run('/images/offroot-why-choose.jpeg', 'omega-7-for-skin-and-gut-mucosal-health');
-      db.prepare("UPDATE blogs SET image_url = ? WHERE slug = ?").run('/images/cardinal-anatomy.jpeg', 'understanding-black-residue-and-oil-layer-in-pure-pulp');
+    if (hasWellWith.cnt > 0) {
+      db.prepare("UPDATE products SET brand = 'OFF ROOT'").run();
+      db.prepare(
+        "UPDATE products SET slug = 'offroot-prickly-pear-concentrate-500ml', title = 'OFF ROOT Desert Prickly Pear Concentrate 500ml | Hemoglobin Booster & Immunity', short_title = 'OFF ROOT Desert Prickly Pear 500ml' WHERE slug = 'wellwith-sea-buckthorn-juice-300ml'"
+      ).run();
     }
-    // Ensure existing DB also seeds sample inquiries if none exist yet
     const inqCount = db.prepare('SELECT COUNT(*) AS cnt FROM inquiries').get();
     if (inqCount.cnt === 0) {
       seedSampleInquiries(db);
@@ -93,7 +52,7 @@ export function seedIfEmpty(db) {
       key: 'description',
       title: 'Description',
       content:
-        'WellWith Desert Botanical Concentrate is cold-pressed from wild handpicked super-fruits rich in plant-based iron, betalain antioxidants, and bioactive nutrients. Every 30 ml serving mixed in chilled water delivers concentrated daily nourishment for energy, immunity, and cellular vitality — with zero added sugar, colors, or synthetic thickeners.'
+        'OFF ROOT Desert Prickly Pear Concentrate is cold-pressed from wild handpicked super-fruits rich in plant-based iron, betalain antioxidants, and bioactive nutrients. Every 30 ml serving mixed in chilled water delivers concentrated daily nourishment for energy, immunity, and cellular vitality — with zero added sugar, colors, or synthetic thickeners.'
     },
     {
       key: 'ingredients',
@@ -109,7 +68,7 @@ export function seedIfEmpty(db) {
     },
     {
       key: 'why-choose',
-      title: 'WHY CHOOSE WELLWITH',
+      title: 'WHY CHOOSE OFF ROOT',
       content:
         '• Wild-harvested from desert cooperatives across Gujarat & Rajasthan.\n• Cold-pressed & micro-filtered via 4-stage low-temp extraction.\n• 100% real fruit pulp — vegan, clean, and independently lab-tested.'
     },
@@ -134,10 +93,10 @@ export function seedIfEmpty(db) {
   ];
 
   const flagshipRes = insertProduct.run(
-    'wellwith-sea-buckthorn-juice-300ml',
-    'WellWith',
-    'Sea Buckthorn Juice (Pulp) 300ml | For Skin, Immunity & Gut Health',
-    'Desert Prickly Pear Concentrate 500ml',
+    'offroot-prickly-pear-concentrate-500ml',
+    'OFF ROOT',
+    'OFF ROOT Desert Prickly Pear Concentrate 500ml | Hemoglobin Booster & Immunity',
+    'OFF ROOT Desert Prickly Pear 500ml',
     'Wild Desert Botanical Concentrate • Hemoglobin & Immunity Booster',
     'Super Nutrition',
     JSON.stringify(['Skin Care', 'Gut Health', 'Immunity', 'Hair Care']),
@@ -165,10 +124,10 @@ export function seedIfEmpty(db) {
 
   // 2. DiaWell Concentrate
   const diaRes = insertProduct.run(
-    'diawell-sea-buckthorn-juice',
-    'WellWith',
-    'DiaWell Botanical Concentrate | Metabolic & Blood Sugar Support',
-    'DiaWell Desert Concentrate',
+    'offroot-diawell-concentrate',
+    'OFF ROOT',
+    'OFF ROOT DiaWell Botanical Concentrate | Metabolic & Blood Sugar Support',
+    'OFF ROOT DiaWell Concentrate',
     'Zero Sugar • Diabetic & Keto Friendly Botanical Blend',
     'Super Nutrition',
     JSON.stringify(['Diabetes Care', 'Gut Health', 'Weight Management']),
@@ -192,10 +151,10 @@ export function seedIfEmpty(db) {
 
   // 3. Cardinal Prickly Pear Reserve
   const omegaRes = insertProduct.run(
-    'omega-7-sea-buckthorn-oil-capsules',
-    'WellWith',
-    'Cardinal Prickly Pear Concentrate | Desert Red Daily Ritual',
-    'Cardinal Prickly Pear 500ml',
+    'offroot-cardinal-prickly-pear-500ml',
+    'OFF ROOT',
+    'OFF ROOT Cardinal Prickly Pear Concentrate | Desert Red Daily Ritual',
+    'OFF ROOT Cardinal Prickly Pear 500ml',
     'Rich in Iron & Calcium • Loaded with Antioxidants',
     'Super Supplements',
     JSON.stringify(['Skin Care', 'Hair Care', 'Joint Pain', 'Female Wellness']),
@@ -219,10 +178,10 @@ export function seedIfEmpty(db) {
 
   // 4. Drink Your Iron Pack
   const turmRes = insertProduct.run(
-    'sea-buckthorn-juice-with-turmeric-300ml',
-    'WellWith',
-    'Off Root Iron & Immunity Concentrate 500ml | Daily Ritual',
-    'Off Root Iron Ritual 500ml',
+    'offroot-iron-ritual-500ml',
+    'OFF ROOT',
+    'OFF ROOT Iron & Immunity Concentrate 500ml | Daily Ritual',
+    'OFF ROOT Iron Ritual 500ml',
     '30 ml Concentrate + Chilled Water • Bioavailable Plant Iron',
     'Super Nutrition',
     JSON.stringify(['Joint Pain', 'Immunity', 'Skin Care', 'Men Wellness']),
@@ -246,10 +205,10 @@ export function seedIfEmpty(db) {
 
   // 5. FemWell Hemoglobin & Wellness
   const femRes = insertProduct.run(
-    'femwell-sea-buckthorn-juice',
-    'WellWith',
-    'FemWell Hemoglobin & Immunity Concentrate | Women Vitality',
-    'FemWell Iron & Glow 500ml',
+    'offroot-femwell-concentrate',
+    'OFF ROOT',
+    'OFF ROOT FemWell Hemoglobin & Immunity Concentrate | Women Vitality',
+    'OFF ROOT FemWell Iron & Glow 500ml',
     'Boosts Hemoglobin, Oxygen Flow & Natural Radiance',
     'Super Self-Care',
     JSON.stringify(['Female Wellness', 'Skin Care', 'Hair Care']),
@@ -273,10 +232,10 @@ export function seedIfEmpty(db) {
 
   // 6. Morning Ritual Combo
   const gumRes = insertProduct.run(
-    'sea-buckthorn-immunity-gummies',
-    'WellWith',
-    'Morning Ritual Botanical Starter Pack (500ml)',
-    'Morning Ritual Pack (500ml)',
+    'offroot-morning-ritual-pack',
+    'OFF ROOT',
+    'OFF ROOT Morning Ritual Botanical Starter Pack (500ml)',
+    'OFF ROOT Morning Ritual Pack 500ml',
     'Ready in 30 Seconds • Zero Added Sugar',
     'Super Supplements',
     JSON.stringify(['Immunity', 'Skin Care', 'Weight Management', 'Men Wellness']),

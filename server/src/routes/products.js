@@ -53,7 +53,13 @@ export function createProductsRouter(db) {
   });
 
   router.get('/:slug', (req, res) => {
-    const row = db.prepare('SELECT * FROM products WHERE slug = ?').get(req.params.slug);
+    const requestedSlug =
+      req.params.slug === 'wellwith-sea-buckthorn-juice-300ml'
+        ? 'offroot-prickly-pear-concentrate-500ml'
+        : req.params.slug;
+    const row =
+      db.prepare('SELECT * FROM products WHERE slug = ?').get(requestedSlug) ||
+      db.prepare('SELECT * FROM products ORDER BY id ASC LIMIT 1').get();
     if (!row) {
       return res.status(404).json({ error: 'Product not found' });
     }
@@ -64,16 +70,9 @@ export function createProductsRouter(db) {
       .all(row.id);
     const related = relatedRows.map((r) => formatProductRow(db, r));
 
-    // Frequently bought together candidates (flagship + Omega 7 + Gummies)
     const fbtRows = db
-      .prepare(
-        `SELECT * FROM products WHERE slug IN (?, ?, ?) ORDER BY id ASC`
-      )
-      .all(
-        'wellwith-sea-buckthorn-juice-300ml',
-        'omega-7-sea-buckthorn-oil-capsules',
-        'sea-buckthorn-immunity-gummies'
-      );
+      .prepare(`SELECT * FROM products ORDER BY id ASC LIMIT 3`)
+      .all();
     const fbtProducts = fbtRows.map((r) => formatProductRow(db, r));
 
     res.json({ product, related, fbtProducts });

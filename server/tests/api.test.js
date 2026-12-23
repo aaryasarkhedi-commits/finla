@@ -164,7 +164,8 @@ test('Admin API returns overview and updates order status', async () => {
   assert.equal(patchRes.data.order.order_status, 'delivered');
 });
 
-test('Inquiries API supports submitting, listing, updating status/notes, and deleting', async () => {
+test('Inquiries API enforces auth on private endpoints while allowing public submission', async () => {
+  // Public inquiry submission works without auth
   const createRes = await api('/api/inquiries', {
     method: 'POST',
     body: JSON.stringify({
@@ -173,7 +174,7 @@ test('Inquiries API supports submitting, listing, updating status/notes, and del
       phone: '9988776655',
       companyOrCity: 'Ahmedabad',
       inquiryType: 'Wholesale / Retail',
-      productInterest: 'Desert Prickly Pear Concentrate 500ml',
+      productInterest: 'OFF ROOT Desert Prickly Pear 500ml',
       quantityEstimate: '50 bottles',
       message: 'Please share distributor catalog and specs.'
     })
@@ -182,19 +183,52 @@ test('Inquiries API supports submitting, listing, updating status/notes, and del
   assert.ok(createRes.data.inquiry.inquiry_number.startsWith('INQ-2026-'));
   const inqId = createRes.data.inquiry.id;
 
-  const listRes = await api('/api/inquiries?status=new');
+  // Unauthenticated private endpoints return 401
+  const unauthGet = await api('/api/inquiries?status=new');
+  assert.equal(unauthGet.status, 401);
+  const unauthPatch = await api(`/api/inquiries/${inqId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status: 'contacted' })
+  });
+  assert.equal(unauthPatch.status, 401);
+  const unauthDel = await api(`/api/inquiries/${inqId}`, { method: 'DELETE' });
+  assert.equal(unauthDel.status, 401);
+
+  // Wrong credentials fail with 401
+  const badLogin = await api('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ username: 'admin@offroot.in', password: 'wrong-password' })
+  });
+  assert.equal(badLogin.status, 401);
+
+  // Valid login succeeds and returns Bearer token
+  const loginRes = await api('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ username: 'admin@offroot.in', password: 'OffRoot@2026' })
+  });
+  assert.equal(loginRes.status, 200);
+  assert.ok(loginRes.data.token);
+
+  const authHeader = { Authorization: `Bearer ${loginRes.data.token}` };
+
+  const meRes = await api('/api/auth/me', { headers: authHeader });
+  assert.equal(meRes.status, 200);
+  assert.equal(meRes.data.authenticated, true);
+
+  const listRes = await api('/api/inquiries?status=new', { headers: authHeader });
   assert.equal(listRes.status, 200);
   assert.ok(listRes.data.inquiries.some((i) => i.id === inqId));
 
   const patchRes = await api(`/api/inquiries/${inqId}`, {
     method: 'PATCH',
+    headers: authHeader,
     body: JSON.stringify({ status: 'contacted', adminNotes: 'Called customer' })
   });
   assert.equal(patchRes.status, 200);
   assert.equal(patchRes.data.inquiry.status, 'contacted');
   assert.equal(patchRes.data.inquiry.admin_notes, 'Called customer');
 
-  const delRes = await api(`/api/inquiries/${inqId}`, { method: 'DELETE' });
+  const delRes = await api(`/api/inquiries/${inqId}`, { method: 'DELETE', headers: authHeader });
   assert.equal(delRes.status, 200);
   assert.equal(delRes.data.deleted, true);
 });

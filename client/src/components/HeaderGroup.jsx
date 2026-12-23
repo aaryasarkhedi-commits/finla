@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
   Search,
-  MessageSquareText,
   Send,
   X,
   ArrowRight,
@@ -77,9 +76,9 @@ export default function HeaderGroup({ allProducts = [] }) {
           </div>
 
           {/* Centered Logo */}
-          <Link to="/" className="brand-wordmark" aria-label="Home">
-            <img src="/images/offroot-logo.jpg" alt="Brand Logo" className="brand-logo-img" />
-            <span>wellwith</span>
+          <Link to="/" className="brand-wordmark" aria-label="OFF ROOT Home">
+            <img src="/images/offroot-logo.jpg" alt="OFF ROOT Logo" className="brand-logo-img" />
+            <span>OFF ROOT</span>
             <sup>™</sup>
           </Link>
 
@@ -93,10 +92,6 @@ export default function HeaderGroup({ allProducts = [] }) {
             >
               <Search size={17} />
             </button>
-            <Link to="/inquiries" className="icon-btn header-utility-mobile-hide" title="View Inquiries">
-              <MessageSquareText size={17} />
-              <span className="hide-mobile">Inquiries</span>
-            </Link>
             <a
               href="/#inquiry-section"
               className="cart-btn"
@@ -149,7 +144,7 @@ export default function HeaderGroup({ allProducts = [] }) {
                   {(concernProducts.length > 0 ? concernProducts : allProducts.slice(0, 4)).slice(0, 4).map((prod) => (
                     <Link
                       key={prod.id}
-                      to={prod.slug === 'wellwith-sea-buckthorn-juice-300ml' ? '/' : `/collections?product=${prod.slug}`}
+                      to={prod.slug === 'offroot-prickly-pear-concentrate-500ml' ? '/' : `/collections?product=${prod.slug}`}
                       onClick={() => setMegaOpen(false)}
                       style={{
                         display: 'flex',
@@ -220,9 +215,9 @@ export default function HeaderGroup({ allProducts = [] }) {
         <div className="mobile-nav-drawer" onClick={() => setMobileMenuOpen(false)}>
           <div className="mobile-nav-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Mobile Navigation">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14, borderBottom: '1px solid var(--border-tan)' }}>
-              <span className="brand-wordmark" style={{ fontSize: 24 }}>
-                <img src="/images/offroot-logo.jpg" alt="Brand Logo" className="brand-logo-img" style={{ height: 28 }} />
-                <span>wellwith</span><sup>™</sup>
+              <span className="brand-wordmark" style={{ fontSize: 22 }}>
+                <img src="/images/offroot-logo.jpg" alt="OFF ROOT Logo" className="brand-logo-img" style={{ height: 28 }} />
+                <span>OFF ROOT</span><sup>™</sup>
               </span>
               <button
                 type="button"
@@ -240,7 +235,6 @@ export default function HeaderGroup({ allProducts = [] }) {
               <a href="/#our-story" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Our Story</a>
               <a href="/#monks-journal" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Blogs (Journal)</a>
               <a href="/#inquiry-section" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>Send Inquiry</a>
-              <Link to="/inquiries" onClick={() => setMobileMenuOpen(false)} style={mobileLinkStyle}>View All Inquiries</Link>
             </div>
 
             <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border-tan)' }}>
@@ -359,7 +353,7 @@ export default function HeaderGroup({ allProducts = [] }) {
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <Link
-                          to={prod.slug === 'wellwith-sea-buckthorn-juice-300ml' ? '/' : `/collections?product=${prod.slug}`}
+                          to={prod.slug === 'offroot-prickly-pear-concentrate-500ml' ? '/' : `/collections?product=${prod.slug}`}
                           onClick={() => setSearchOpen(false)}
                           style={{ fontWeight: 600, fontSize: 14, display: 'block' }}
                         >

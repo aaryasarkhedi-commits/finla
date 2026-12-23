@@ -119,7 +119,7 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [], o
       <section id="our-story" className="section-pad">
         <div className="container">
           <h2 className="section-heading">
-            Root to Fruit Nourishment with <span style={{ color: 'var(--orange-primary)' }}>SEA BUCKTHORN</span>
+            Root to Fruit Nourishment with <span style={{ color: 'var(--orange-primary)' }}>OFF ROOT</span>
           </h2>
           <p className="section-subheading">
             Every part of the wild Ladakh sea buckthorn shrub carries dense phytonutrients — thoughtfully preserved in our cold-pressed formulations.
@@ -462,7 +462,7 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [], o
                 Real People, Real Results
               </h2>
               <p style={{ margin: 0, color: 'var(--text-muted)' }}>
-                Daily wellness stories from verified WellWith community members across India.
+                Daily wellness stories from verified OFF ROOT community members across India.
               </p>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>

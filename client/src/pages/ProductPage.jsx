@@ -27,7 +27,7 @@ export default function ProductPage({ allProducts = [] }) {
     async function load() {
       try {
         const [prodData, blogData, faqData] = await Promise.all([
-          apiFetch('/api/products/wellwith-sea-buckthorn-juice-300ml'),
+          apiFetch('/api/products/offroot-prickly-pear-concentrate-500ml'),
           apiFetch('/api/content/blogs'),
           apiFetch('/api/content/faqs')
         ]);

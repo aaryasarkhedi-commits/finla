@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { requirePortalAuth } from '../utils/auth.js';
 
 function generateInquiryNumber() {
   const num = Math.floor(100000 + Math.random() * 900000);
@@ -10,7 +11,7 @@ const ALLOWED_STATUSES = ['new', 'contacted', 'qualified', 'closed'];
 export function createInquiriesRouter(db) {
   const router = Router();
 
-  router.get('/', (req, res) => {
+  router.get('/', requirePortalAuth, (req, res) => {
     const status = String(req.query.status || 'all').toLowerCase();
     const q = String(req.query.q || '').trim().toLowerCase();
 
@@ -90,7 +91,7 @@ export function createInquiriesRouter(db) {
     res.status(201).json({ inquiry: created });
   });
 
-  router.patch('/:id', (req, res) => {
+  router.patch('/:id', requirePortalAuth, (req, res) => {
     const id = Number(req.params.id);
     const { status, adminNotes } = req.body || {};
 
@@ -119,7 +120,7 @@ export function createInquiriesRouter(db) {
     res.json({ inquiry: updated });
   });
 
-  router.delete('/:id', (req, res) => {
+  router.delete('/:id', requirePortalAuth, (req, res) => {
     const id = Number(req.params.id);
     const existing = db.prepare('SELECT id FROM inquiries WHERE id = ?').get(id);
     if (!existing) {
