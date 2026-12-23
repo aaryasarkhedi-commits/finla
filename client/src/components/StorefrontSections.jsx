@@ -294,8 +294,12 @@ export default function StorefrontSections({ relatedProducts = [], blogs = [], o
                 {PROMO_SLIDES[sliderIdx].cta} <ArrowRight size={16} />
               </a>
             </div>
-            <div style={{ height: 'clamp(220px, 32vw, 340px)' }}>
-              <SafeImage src={PROMO_SLIDES[sliderIdx].image} alt={PROMO_SLIDES[sliderIdx].title} />
+            <div style={{ height: 'clamp(240px, 34vw, 360px)', background: '#fff' }}>
+              <SafeImage
+                src={PROMO_SLIDES[sliderIdx].image}
+                alt={PROMO_SLIDES[sliderIdx].title}
+                style={{ objectFit: 'contain' }}
+              />
             </div>
 
             <button

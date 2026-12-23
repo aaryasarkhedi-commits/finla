@@ -150,18 +150,38 @@ test('Reviews API supports posting, sorting, and marking helpful', async () => {
   assert.ok(listRes.data.reviews.every((r) => r.media_urls.length > 0));
 });
 
-test('Admin API returns overview and updates order status', async () => {
-  const overview = await api('/api/admin/overview');
-  assert.equal(overview.status, 200);
-  assert.ok(overview.data.orders.length >= 2);
+test('Admin API enforces auth, returns overview, and manages catalog/reviews', async () => {
+  const unauth = await api('/api/admin/overview');
+  assert.equal(unauth.status, 401);
 
-  const firstOrderId = overview.data.orders[0].id;
-  const patchRes = await api(`/api/admin/orders/${firstOrderId}`, {
-    method: 'PATCH',
-    body: JSON.stringify({ orderStatus: 'delivered' })
+  const loginRes = await api('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ username: 'admin@offroot.in', password: 'OffRoot@2026' })
   });
-  assert.equal(patchRes.status, 200);
-  assert.equal(patchRes.data.order.order_status, 'delivered');
+  assert.equal(loginRes.status, 200);
+  const authHeader = { Authorization: `Bearer ${loginRes.data.token}` };
+
+  const overview = await api('/api/admin/overview', { headers: authHeader });
+  assert.equal(overview.status, 200);
+  assert.ok(overview.data.products.length >= 6);
+  assert.ok(overview.data.reviews.length >= 9);
+
+  const prodId = overview.data.products[0].id;
+  const patchProd = await api(`/api/admin/products/${prodId}`, {
+    method: 'PATCH',
+    headers: authHeader,
+    body: JSON.stringify({ origin: 'Gujarat & Rajasthan, India' })
+  });
+  assert.equal(patchProd.status, 200);
+  assert.equal(patchProd.data.product.origin, 'Gujarat & Rajasthan, India');
+
+  const reviewId = overview.data.reviews[0].id;
+  const delRev = await api(`/api/admin/reviews/${reviewId}`, {
+    method: 'DELETE',
+    headers: authHeader
+  });
+  assert.equal(delRev.status, 200);
+  assert.equal(delRev.data.deleted, true);
 });
 
 test('Inquiries API enforces auth on private endpoints while allowing public submission', async () => {
