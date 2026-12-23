@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { apiFetch } from '../api/client.js';
+import DesertHeroBanner from '../components/DesertHeroBanner.jsx';
 import ProductHero from '../components/ProductHero.jsx';
 import StickyAtcBar from '../components/StickyAtcBar.jsx';
 import StorefrontSections from '../components/StorefrontSections.jsx';
@@ -58,6 +59,8 @@ export default function ProductPage() {
 
   return (
     <main>
+      <DesertHeroBanner />
+
       <ProductHero
         product={product}
         fbtProducts={fbtProducts}

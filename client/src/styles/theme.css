@@ -386,6 +386,186 @@ img {
   background: var(--bg-ivory);
 }
 
+/* Watercolor Desert Hero Section */
+.desert-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #F8F1E3;
+  font-family: 'Inter', var(--font-body), sans-serif;
+  min-height: clamp(410px, 46vw, 540px);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #E9D6B5;
+}
+
+.desert-hero-texture {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.desert-paper-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.55) 0%, transparent 55%),
+    radial-gradient(circle at 75% 28%, rgba(233, 178, 95, 0.16) 0%, transparent 60%),
+    repeating-linear-gradient(0deg, rgba(201, 138, 69, 0.02) 0px, rgba(201, 138, 69, 0.02) 1px, transparent 1px, transparent 4px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.desert-sun-glow {
+  position: absolute;
+  top: -12%;
+  right: 14%;
+  width: clamp(220px, 34vw, 440px);
+  height: clamp(220px, 34vw, 440px);
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(243, 212, 155, 0.35) 0%, rgba(248, 241, 227, 0) 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.desert-dunes-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(140px, 24vw, 250px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.desert-cactus-svg {
+  position: absolute;
+  right: clamp(-18px, -1vw, 0px);
+  bottom: 0;
+  height: clamp(210px, 42vw, 520px);
+  width: auto;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.desert-hero-inner {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 48px);
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(92px, 14vw, 118px);
+  width: 100%;
+}
+
+.desert-hero-content {
+  max-width: min(560px, 100%);
+  padding-right: clamp(0px, 6vw, 40px);
+}
+
+.crimson-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #B51E4A;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(12px, 1.5vw, 15px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px clamp(24px, 3.5vw, 36px);
+  clip-path: polygon(0% 0%, 100% 0%, calc(100% - 12px) 50%, 100% 100%, 0% 100%, 12px 50%);
+  margin-bottom: clamp(14px, 2.2vw, 20px);
+}
+
+.desert-hero-tagline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(26px, 3.6vw, 42px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #2B2B2B;
+  margin: 0 0 clamp(18px, 2.8vw, 26px);
+}
+
+.desert-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(11px, 1.8vw, 16px);
+}
+
+.desert-feature-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(14.5px, 1.4vw, 17px);
+  font-weight: 500;
+  color: #2B2B2B;
+}
+
+.desert-feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid #2B2B2B;
+  color: #2B2B2B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(248, 241, 227, 0.7);
+}
+
+.desert-stamp-wrap {
+  margin-right: clamp(40px, 14vw, 210px);
+  align-self: flex-end;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+
+.desert-vintage-stamp {
+  width: clamp(112px, 13vw, 152px);
+  height: clamp(112px, 13vw, 152px);
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .desert-hero {
+    align-items: flex-start;
+    min-height: 440px;
+  }
+  .desert-hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 28px;
+    padding-bottom: 135px;
+    gap: 18px;
+  }
+  .desert-hero-content {
+    max-width: calc(100% - 64px);
+    padding-right: 0;
+  }
+  .desert-stamp-wrap {
+    margin-right: 0;
+    align-self: flex-start;
+  }
+  .desert-cactus-svg {
+    height: clamp(190px, 50vw, 260px);
+    right: -14px;
+  }
+  .desert-dunes-svg {
+    height: clamp(115px, 28vw, 160px);
+  }
+}
+
 /* Product Hero */
 .breadcrumbs {
   padding: 14px 0 10px;
